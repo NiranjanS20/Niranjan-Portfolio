@@ -178,7 +178,7 @@ export function Contact() {
   }
 
   const inputBaseClass =
-    'w-full rounded-xl border bg-white/60 px-3.5 py-2.5 text-sm transition-colors placeholder:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)] dark:bg-slate-950/45 sm:text-base'
+    'w-full rounded-xl border bg-white/60 px-3.5 py-2.5 text-base transition-colors placeholder:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)] dark:bg-slate-950/45'
 
   return (
     <section
@@ -249,6 +249,7 @@ export function Contact() {
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             <div
               aria-hidden="true"
+              className="size-px overflow-hidden"
               style={{ position: 'absolute', left: '-10000px' }}
             >
               <label htmlFor="contact-website">Website</label>

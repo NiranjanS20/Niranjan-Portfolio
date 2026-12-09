@@ -127,7 +127,7 @@ export function Hero() {
       id="top"
       ref={sectionRef}
       aria-label="Introduction"
-      className="flex min-h-screen scroll-mt-24 flex-col items-center justify-center overflow-x-clip px-4 pt-24 pb-12 text-center sm:px-6"
+      className="flex min-h-screen min-h-dvh scroll-mt-24 flex-col items-center justify-center overflow-x-clip px-4 pt-24 pb-12 text-center sm:px-6"
     >
       <div
         className="mx-auto flex max-w-3xl flex-col items-center"

@@ -112,7 +112,7 @@ export function App() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative z-10 min-h-screen pb-16 focus:outline-none"
+        className="relative z-10 min-h-screen min-h-dvh overflow-x-clip pb-16 focus:outline-none"
         style={{ color: 'var(--theme-text-primary)' }}
       >
         <Hero />
