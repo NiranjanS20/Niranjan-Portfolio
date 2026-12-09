@@ -6,14 +6,27 @@ import { contactRouter } from './routes/contact.js'
 import { healthRouter } from './routes/health.js'
 
 function parseAllowedOrigins(rawOrigins: string | undefined): Set<string> {
-  if (!rawOrigins) {
-    return new Set(['http://localhost:5173'])
+  const origins = new Set<string>()
+
+  if (rawOrigins) {
+    for (const origin of rawOrigins.split(',')) {
+      const trimmed = origin.trim().replace(/\/$/, '')
+      if (trimmed) {
+        origins.add(trimmed)
+      }
+    }
+  } else {
+    origins.add('http://localhost:5173')
   }
-  const origins = rawOrigins
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean)
-  return new Set(origins)
+
+  if (process.env.VERCEL_URL) {
+    origins.add(`https://${process.env.VERCEL_URL}`)
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    origins.add(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
+  }
+
+  return origins
 }
 
 export function createApp() {

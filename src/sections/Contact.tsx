@@ -123,8 +123,13 @@ export function Contact() {
     )
 
     try {
+      const rawApiUrl = import.meta.env.VITE_API_URL
       const apiBase = (
-        import.meta.env.VITE_API_URL || 'http://localhost:4000'
+        rawApiUrl !== undefined
+          ? rawApiUrl
+          : import.meta.env.DEV
+            ? 'http://localhost:4000'
+            : ''
       ).replace(/\/$/, '')
 
       const response = await fetch(`${apiBase}/api/contact`, {
