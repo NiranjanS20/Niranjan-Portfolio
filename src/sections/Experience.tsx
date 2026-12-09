@@ -1,0 +1,167 @@
+import { useRef } from 'react'
+import { Briefcase, MapPin } from 'lucide-react'
+import { GlassCard } from '@/components/common/GlassCard'
+import { SectionHeader } from '@/components/common/SectionHeader'
+import { Badge } from '@/components/ui/badge'
+import { useGsapContext } from '@/hooks/useGsapContext'
+import { gsap } from '@/lib/gsap'
+import { EXPERIENCES, SECTION_HEADINGS } from '@/lib/portfolioData'
+
+export function Experience() {
+  const timelineRef = useRef<HTMLDivElement>(null)
+
+  useGsapContext(timelineRef, () => {
+    const timelineEl = timelineRef.current
+    if (!timelineEl) {
+      return
+    }
+
+    const lineEl = timelineEl.querySelector('[data-timeline-line]')
+    if (lineEl) {
+      gsap.fromTo(
+        lineEl,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          transformOrigin: 'top center',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: timelineEl,
+            start: 'top 75%',
+            end: 'bottom 75%',
+            scrub: true,
+          },
+        },
+      )
+    }
+
+    const cards = Array.from(
+      timelineEl.querySelectorAll<HTMLElement>('[data-timeline-card]'),
+    )
+
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 768px)', () => {
+      cards.forEach((card, index) => {
+        const fromX = index % 2 === 0 ? -50 : 50
+        gsap.from(card, {
+          x: fromX,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            once: true,
+          },
+        })
+      })
+    })
+
+    mm.add('(max-width: 767px)', () => {
+      cards.forEach((card) => {
+        gsap.from(card, {
+          y: 32,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            once: true,
+          },
+        })
+      })
+    })
+  }, [])
+
+  return (
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="mx-auto w-full max-w-6xl scroll-mt-24 overflow-x-clip px-4 py-16 sm:px-6 sm:py-24"
+    >
+      <SectionHeader
+        id="experience-heading"
+        title={SECTION_HEADINGS.experience}
+        icon={Briefcase}
+      />
+
+      <div ref={timelineRef} className="relative space-y-6 md:pl-10">
+        <div
+          data-timeline-line
+          aria-hidden="true"
+          className="absolute top-2 bottom-2 left-3.5 hidden w-px origin-top md:block"
+          style={{ backgroundColor: 'var(--theme-glass-border-hover)' }}
+        />
+
+        {EXPERIENCES.map((item) => (
+          <div key={item.id} className="relative" data-timeline-card>
+            <span
+              aria-hidden="true"
+              className="absolute top-7 -left-8.5 hidden size-4 rounded-full border-2 md:block"
+              style={{
+                backgroundColor: 'var(--theme-accent)',
+                borderColor: 'var(--theme-glass-border-hover)',
+              }}
+            />
+
+            <GlassCard as="article" className="p-6 sm:p-7">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h3
+                    className="text-lg font-semibold sm:text-xl"
+                    style={{ color: 'var(--theme-text-primary)' }}
+                  >
+                    {item.role}
+                  </h3>
+                  <p
+                    className="text-sm font-semibold sm:text-base"
+                    style={{ color: 'var(--theme-accent)' }}
+                  >
+                    {item.organization}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                  {item.period && (
+                    <Badge
+                      variant="secondary"
+                      className="rounded-xl px-2.5 py-0.5 text-xs font-medium"
+                    >
+                      {item.period}
+                    </Badge>
+                  )}
+                  <span
+                    className="inline-flex items-center gap-1 text-xs font-medium sm:text-sm"
+                    style={{ color: 'var(--theme-text-muted)' }}
+                  >
+                    <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{item.location}</span>
+                  </span>
+                </div>
+              </div>
+
+              <ul
+                className="mt-4 space-y-2 text-sm leading-relaxed sm:text-base"
+                style={{ color: 'var(--theme-text-muted)' }}
+              >
+                {item.bullets.map((bullet, index) => (
+                  <li key={index} className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 size-1.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: 'var(--theme-accent)' }}
+                    />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </GlassCard>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

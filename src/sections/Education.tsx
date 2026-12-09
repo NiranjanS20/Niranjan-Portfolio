@@ -1,0 +1,63 @@
+import { GraduationCap } from 'lucide-react'
+import { GlassCard } from '@/components/common/GlassCard'
+import { Reveal } from '@/components/common/Reveal'
+import { SectionHeader } from '@/components/common/SectionHeader'
+import { Badge } from '@/components/ui/badge'
+import { EDUCATION, SECTION_HEADINGS } from '@/lib/portfolioData'
+
+export function Education() {
+  return (
+    <section
+      id="education"
+      aria-labelledby="education-heading"
+      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
+    >
+      <SectionHeader
+        id="education-heading"
+        title={SECTION_HEADINGS.education}
+        icon={GraduationCap}
+      />
+
+      <Reveal stagger className="space-y-6">
+        {EDUCATION.map((item) => (
+          <GlassCard key={item.id} as="article" className="p-6 sm:p-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3
+                  className="text-lg font-semibold tracking-tight sm:text-xl"
+                  style={{ color: 'var(--theme-text-primary)' }}
+                >
+                  {item.degree}
+                </h3>
+                <p
+                  className="mt-1 text-sm font-medium sm:text-base"
+                  style={{ color: 'var(--theme-text-muted)' }}
+                >
+                  {item.institution}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                <Badge
+                  variant="secondary"
+                  className="rounded-xl px-3 py-1 text-xs font-medium sm:text-sm"
+                >
+                  {item.period}
+                </Badge>
+                <Badge
+                  className="rounded-xl px-3 py-1 text-xs font-semibold sm:text-sm"
+                  style={{
+                    backgroundColor: 'var(--theme-accent)',
+                    color: 'var(--theme-accent-foreground)',
+                  }}
+                >
+                  {item.grade}
+                </Badge>
+              </div>
+            </div>
+          </GlassCard>
+        ))}
+      </Reveal>
+    </section>
+  )
+}
