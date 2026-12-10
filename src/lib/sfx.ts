@@ -31,12 +31,13 @@ export function isSoundEnabled(): boolean {
 
 export function readStoredSoundEnabled(): boolean {
   if (typeof window === 'undefined') {
-    return false
+    return true
   }
   try {
-    return window.localStorage.getItem(SOUND_STORAGE_KEY) === 'on'
+    const stored = window.localStorage.getItem(SOUND_STORAGE_KEY)
+    return stored === null ? true : stored === 'on'
   } catch {
-    return false
+    return true
   }
 }
 

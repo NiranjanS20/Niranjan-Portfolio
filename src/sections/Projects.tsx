@@ -33,7 +33,7 @@ const PROJECT_CUE_MAP: Record<string, BearLineId> = {
   'delphiminds-ai': 'project-delphi',
 }
 
-const PROJECT_TILTS = [-1.2, 0.8, -0.5, 1.1, -0.9, 0.6] as const
+const PROJECT_TILTS = [-1.2, 0.8, -0.7, 1.1] as const
 const STICKY_NOTE_DELAY_MS = 400
 
 interface ProjectFlipCardProps {
@@ -393,7 +393,7 @@ export function Projects() {
         stagger
         y={30}
         scale={0.96}
-        className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-6 md:grid-cols-2"
       >
         {PROJECTS.map((project, index) => (
           <ProjectFlipCard

@@ -251,24 +251,6 @@ export const PROJECTS: readonly ProjectItem[] = [
     stack: ['JavaScript', 'PostgreSQL', 'Gemini/Groq APIs'],
     githubUrl: 'https://github.com/NiranjanS20/DelphiMinds-AI',
   },
-  {
-    id: 'agrivision',
-    name: 'AgriVision',
-    description: 'Agriculture project.',
-    featured: false,
-    note: 'Farm data, getting greener.',
-    stack: ['TypeScript'],
-    githubUrl: 'https://github.com/NiranjanS20/AgriVision',
-  },
-  {
-    id: 'my-portfolio',
-    name: 'My Portfolio',
-    description: 'Personal portfolio website.',
-    featured: false,
-    note: "You're looking at it.",
-    stack: ['TypeScript'],
-    githubUrl: 'https://github.com/NiranjanS20/My_Portfolio',
-  },
 ]
 
 export const SKILL_GROUPS: readonly SkillGroup[] = [
