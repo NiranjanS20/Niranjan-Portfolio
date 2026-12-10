@@ -1,7 +1,9 @@
 import { useRef } from 'react'
 import { Briefcase, MapPin } from 'lucide-react'
+import { Display } from '@/components/common/Display'
 import { GlassCard } from '@/components/common/GlassCard'
 import { SectionHeader } from '@/components/common/SectionHeader'
+import { Sticker } from '@/components/common/Sticker'
 import { Badge } from '@/components/ui/badge'
 import { useGsapContext } from '@/hooks/useGsapContext'
 import { gsap } from '@/lib/gsap'
@@ -110,12 +112,20 @@ export function Experience() {
             <GlassCard as="article" className="p-6 sm:p-7">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <h3
-                    className="text-lg font-semibold sm:text-xl"
-                    style={{ color: 'var(--theme-text-primary)' }}
-                  >
-                    {item.role}
-                  </h3>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <Display
+                      as="h3"
+                      className="text-base font-semibold sm:text-lg"
+                      style={{ color: 'var(--theme-text-primary)' }}
+                    >
+                      {item.role}
+                    </Display>
+                    {item.id === 'tedxcrce' && (
+                      <Sticker shape="round" rotate={4}>
+                        TEDxCRCE
+                      </Sticker>
+                    )}
+                  </div>
                   <p
                     className="text-sm font-semibold sm:text-base"
                     style={{ color: 'var(--theme-accent)' }}

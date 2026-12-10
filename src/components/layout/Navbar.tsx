@@ -6,7 +6,7 @@ import {
   type FocusEvent,
   type MouseEvent,
 } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, Volume2, VolumeX, X } from 'lucide-react'
 import { LiveClock } from '@/components/layout/LiveClock'
 import { MobileMenu } from '@/components/layout/MobileMenu'
 import { ResumeButton } from '@/components/layout/ResumeButton'
@@ -21,6 +21,10 @@ interface NavbarProps {
   mode: ThemeMode
   activeTheme: ThemeName
   setMode: (mode: ThemeMode) => void
+  soundEnabled: boolean
+  onToggleSound: () => void
+  bearVisible: boolean
+  onToggleBear: () => void
 }
 
 function handleSmoothScroll(
@@ -36,7 +40,15 @@ function handleSmoothScroll(
   target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' })
 }
 
-export function Navbar({ mode, activeTheme, setMode }: NavbarProps) {
+export function Navbar({
+  mode,
+  activeTheme,
+  setMode,
+  soundEnabled,
+  onToggleSound,
+  bearVisible,
+  onToggleBear,
+}: NavbarProps) {
   const headerRef = useRef<HTMLElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const isFocusedInsideRef = useRef(false)
@@ -245,10 +257,27 @@ export function Navbar({ mode, activeTheme, setMode }: NavbarProps) {
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5 lg:ml-0">
           <LiveClock />
+          <button
+            type="button"
+            aria-pressed={soundEnabled}
+            aria-label={soundEnabled ? 'Turn sound off' : 'Turn sound on'}
+            title={soundEnabled ? 'Turn sound off' : 'Turn sound on'}
+            onClick={onToggleSound}
+            className="glass inline-flex size-8 shrink-0 cursor-pointer items-center justify-center transition-transform hover:scale-[1.03] sm:size-9"
+            style={{ color: 'var(--theme-text-primary)' }}
+          >
+            {soundEnabled ? (
+              <Volume2 className="size-4" aria-hidden="true" />
+            ) : (
+              <VolumeX className="size-4" aria-hidden="true" />
+            )}
+          </button>
           <ThemeDropdown
             mode={mode}
             activeTheme={activeTheme}
             onSelectMode={setMode}
+            bearVisible={bearVisible}
+            onToggleBear={onToggleBear}
           />
           <ResumeButton />
           <button
@@ -283,6 +312,8 @@ export function Navbar({ mode, activeTheme, setMode }: NavbarProps) {
           mode={mode}
           activeTheme={activeTheme}
           onSelectMode={setMode}
+          bearVisible={bearVisible}
+          onToggleBear={onToggleBear}
         />
       )}
     </header>

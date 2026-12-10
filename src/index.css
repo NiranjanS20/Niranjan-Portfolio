@@ -1,13 +1,32 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+
+@font-face {
+  font-family: 'Avigea';
+  src:
+    url('/fonts/avigea.woff2') format('woff2'),
+    url('/fonts/avigea.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Holiday';
+  src:
+    url('/fonts/holiday.woff2') format('woff2'),
+    url('/fonts/holiday.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    --font-heading: var(--font-display);
+    --font-sans: var(--font-body);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -81,6 +100,11 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+
+    --font-display: 'Avigea', Georgia, serif;
+    --font-accent: 'Holiday', 'Brush Script MT', cursive;
+    --font-note: 'Shadows Into Light', cursive;
+    --font-body: 'Manrope', system-ui, sans-serif;
 
     --theme-text-primary: #161829;
     --theme-text-muted: #262b45;
@@ -198,6 +222,90 @@
   animation: cursor-blink 1s step-end infinite;
 }
 
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+}
+
+.hero-aurora {
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 30% 40%,
+      color-mix(in srgb, var(--theme-accent) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 45% at 72% 58%,
+      color-mix(in srgb, var(--theme-accent) 11%, transparent),
+      transparent 72%
+    );
+  animation: aurora-drift 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.sticker-star {
+  clip-path: polygon(
+    50% 0%,
+    69% 17.1%,
+    93.3% 25%,
+    88% 50%,
+    93.3% 75%,
+    69% 82.9%,
+    50% 100%,
+    31% 82.9%,
+    6.7% 75%,
+    12% 50%,
+    6.7% 25%,
+    31% 17.1%
+  );
+}
+
+.flip-card {
+  perspective: 1200px;
+}
+
+.flip-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card-inner[data-flipped='true'] {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+@media (min-width: 640px) {
+  .project-tilt {
+    transform: rotate(var(--card-tilt, 0deg));
+    transition:
+      transform 300ms ease,
+      background-color 300ms ease,
+      border-color 300ms ease,
+      color 300ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-tilt:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bg-zoom {
     animation: none;
@@ -206,5 +314,15 @@
   .typewriter-cursor {
     animation: none;
     opacity: 1;
+  }
+  .hero-aurora {
+    animation: none;
+    transform: none;
+  }
+  .flip-card-inner {
+    transition: none;
+  }
+  .project-tilt {
+    transform: none;
   }
 }

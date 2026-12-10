@@ -1,4 +1,5 @@
 import { GraduationCap } from 'lucide-react'
+import { Display } from '@/components/common/Display'
 import { GlassCard } from '@/components/common/GlassCard'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeader } from '@/components/common/SectionHeader'
@@ -23,12 +24,13 @@ export function Education() {
           <GlassCard key={item.id} as="article" className="p-6 sm:p-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h3
-                  className="text-lg font-semibold tracking-tight sm:text-xl"
+                <Display
+                  as="h3"
+                  className="text-base font-semibold sm:text-lg"
                   style={{ color: 'var(--theme-text-primary)' }}
                 >
                   {item.degree}
-                </h3>
+                </Display>
                 <p
                   className="mt-1 text-sm font-medium sm:text-base"
                   style={{ color: 'var(--theme-text-muted)' }}

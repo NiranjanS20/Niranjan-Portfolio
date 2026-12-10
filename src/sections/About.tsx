@@ -1,21 +1,36 @@
+import { Accent } from '@/components/common/Accent'
+import { Display } from '@/components/common/Display'
+import { Doodle } from '@/components/common/Doodles'
 import { GlassCard } from '@/components/common/GlassCard'
+import { HiddenFish } from '@/components/common/HiddenFish'
+import { Scribble } from '@/components/common/Scribble'
 
 export function About() {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
+      className="relative mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
     >
+      <Doodle
+        variant="snowflake"
+        size={44}
+        className="absolute top-6 right-8 -rotate-12"
+      />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
         <GlassCard as="article" className="flex flex-col justify-center p-6 sm:p-8">
-          <h2
+          <Display
+            as="h2"
             id="about-heading"
-            className="text-2xl font-bold tracking-tight sm:text-3xl"
+            shadow
+            className="text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl"
             style={{ color: 'var(--theme-text-primary)' }}
           >
-            About Me
-          </h2>
+            About{' '}
+            <Scribble>
+              <Accent>Me</Accent>
+            </Scribble>
+          </Display>
           <p
             className="mt-4 text-sm leading-relaxed sm:text-base"
             style={{ color: 'var(--theme-text-muted)' }}
@@ -109,6 +124,10 @@ export function About() {
           </pre>
         </GlassCard>
       </div>
+      <HiddenFish
+        fishId="about"
+        className="absolute right-4 bottom-4 sm:right-6 sm:bottom-6"
+      />
     </section>
   )
 }

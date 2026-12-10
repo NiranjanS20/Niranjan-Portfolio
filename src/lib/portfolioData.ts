@@ -13,9 +13,12 @@ export interface ProjectItem {
   subtitle?: string
   description: string
   featured: boolean
+  recommended?: boolean
+  note?: string
   metrics?: readonly string[]
   stack: readonly string[]
   githubUrl: string
+  liveUrl?: string
 }
 
 export interface SkillGroup {
@@ -195,6 +198,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     description:
       'Quantum-Inspired Dynamic Routing Engine benchmarked against GA and ACO baselines.',
     featured: true,
+    recommended: true,
+    note: 'Twelve percent shorter routes. Still counting.',
     metrics: [
       '12.3% lower route distance',
       '14.4% lower travel time',
@@ -216,6 +221,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     description:
       'Configured backend services and PostgreSQL infrastructure for a geospatial mining intelligence platform, with ML/DL models for prospectivity, production forecasting, and shortfall-risk analysis.',
     featured: true,
+    note: 'Mines, meet machine learning.',
     stack: ['PostgreSQL', 'ML/DL models', 'Geospatial data'],
     githubUrl: 'https://github.com/NiranjanS20/MOIL-Intelligence-Platform',
   },
@@ -226,6 +232,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     description:
       'Probabilistic Microgrid Reliability Platform evaluated with calibrated quantile forecasts.',
     featured: true,
+    note: 'Forecasts with honest error bars.',
     metrics: [
       '0.0412 q0.1 and 0.0521 q0.9 pinball loss',
       '100% calibrated coverage on the benchmark test',
@@ -240,6 +247,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     description:
       'Parses resumes, identifies skill gaps, and generates personalized career recommendations and learning paths using ML and LLM workflows.',
     featured: false,
+    note: 'Career advice, one resume at a time.',
     stack: ['JavaScript', 'PostgreSQL', 'Gemini/Groq APIs'],
     githubUrl: 'https://github.com/NiranjanS20/DelphiMinds-AI',
   },
@@ -248,6 +256,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     name: 'AgriVision',
     description: 'Agriculture project.',
     featured: false,
+    note: 'Farm data, getting greener.',
     stack: ['TypeScript'],
     githubUrl: 'https://github.com/NiranjanS20/AgriVision',
   },
@@ -256,6 +265,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     name: 'My Portfolio',
     description: 'Personal portfolio website.',
     featured: false,
+    note: "You're looking at it.",
     stack: ['TypeScript'],
     githubUrl: 'https://github.com/NiranjanS20/My_Portfolio',
   },

@@ -1,8 +1,11 @@
 import { FileText } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useVoice } from '@/hooks/useVoice'
 import { RESUME_URL } from '@/lib/constants'
 
 export function ResumeButton() {
+  const { playLine, scheduleHoverLine, cancelHoverLine } = useVoice()
+
   return (
     <Button
       nativeButton={false}
@@ -14,6 +17,9 @@ export function ResumeButton() {
           rel="noopener noreferrer"
           aria-label="View Resume"
           title="View Resume"
+          onPointerEnter={() => scheduleHoverLine('resume-hover')}
+          onPointerLeave={() => cancelHoverLine('resume-hover')}
+          onClick={() => playLine('resume-click')}
         />
       }
       className="size-8 shrink-0 gap-1.5 rounded-2xl p-0 text-xs font-semibold shadow-sm transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)] min-[480px]:h-8 min-[480px]:w-auto min-[480px]:px-3 sm:h-9 sm:px-3.5 sm:text-sm"

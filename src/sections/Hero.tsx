@@ -7,9 +7,14 @@ import {
   Globe,
   Mail,
 } from 'lucide-react'
+import { Accent } from '@/components/common/Accent'
+import { Display } from '@/components/common/Display'
+import { Doodle } from '@/components/common/Doodles'
+import { Scribble } from '@/components/common/Scribble'
 import { Button } from '@/components/ui/button'
 import { useGsapContext } from '@/hooks/useGsapContext'
 import { useTypewriter } from '@/hooks/useTypewriter'
+import { useVoice } from '@/hooks/useVoice'
 import { RESUME_URL } from '@/lib/constants'
 import { gsap } from '@/lib/gsap'
 
@@ -57,6 +62,7 @@ const SOCIAL_LINKS = [
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
   const [typewriterReady, setTypewriterReady] = useState(false)
+  const { playLine, scheduleHoverLine, cancelHoverLine } = useVoice()
 
   useGsapContext(sectionRef, () => {
     const tl = gsap.timeline({
@@ -127,15 +133,25 @@ export function Hero() {
       id="top"
       ref={sectionRef}
       aria-label="Introduction"
-      className="flex min-h-screen min-h-dvh scroll-mt-24 flex-col items-center justify-center overflow-x-clip px-4 pt-24 pb-12 text-center sm:px-6"
+      className="relative flex min-h-screen min-h-dvh scroll-mt-24 flex-col items-center justify-start overflow-x-clip px-4 pt-20 pb-36 text-center sm:justify-center sm:px-6 sm:pt-24 sm:pb-14"
     >
       <div
-        className="mx-auto flex max-w-3xl flex-col items-center"
+        aria-hidden="true"
+        className="hero-aurora pointer-events-none absolute inset-x-0 top-1/2 -z-0 h-[420px] -translate-y-1/2 blur-3xl"
+      />
+      <Doodle
+        variant="paw"
+        showOnMobile
+        size={40}
+        className="absolute top-24 right-5 rotate-12 sm:top-28 sm:right-16"
+      />
+      <div
+        className="relative z-10 mx-auto flex max-w-3xl flex-col items-center"
         style={{ textShadow: 'var(--theme-text-shadow)' }}
       >
         <span
           data-hero-pill
-          className="glass mb-5 inline-flex items-center px-4 py-1.5 text-xs font-medium tracking-wide sm:text-sm"
+          className="glass mb-3 inline-flex items-center px-4 py-1.5 text-xs font-medium tracking-wide sm:mb-5 sm:text-sm"
           style={{
             color: 'var(--theme-text-primary)',
             textShadow: 'none',
@@ -144,17 +160,23 @@ export function Hero() {
           Hello, I&apos;m
         </span>
 
-        <h1
-          data-hero-name
+        <Display
+          as="h1"
+          shadow
           className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
           style={{ color: 'var(--theme-text-primary)' }}
         >
-          Niranjan Shanbhag
-        </h1>
+          <span data-hero-name className="inline-block">
+            <Scribble>
+              <Accent>Niranjan</Accent>
+            </Scribble>{' '}
+            Shanbhag
+          </span>
+        </Display>
 
         <p
           aria-label={HERO_TITLES[0]}
-          className="mt-4 flex min-h-[1.75em] items-center justify-center text-lg font-semibold tracking-tight sm:text-2xl"
+          className="mt-2.5 flex min-h-[1.75em] items-center justify-center text-lg font-semibold tracking-tight sm:mt-4 sm:text-2xl"
           style={{ color: 'var(--theme-text-primary)' }}
         >
           <span aria-hidden="true">{typedText}</span>
@@ -167,7 +189,7 @@ export function Hero() {
 
         <p
           data-hero-intro
-          className="mt-5 max-w-2xl text-sm leading-relaxed font-medium sm:text-base md:text-lg"
+          className="mt-3 max-w-2xl text-sm leading-relaxed font-medium sm:mt-5 sm:text-base md:text-lg"
           style={{ color: 'var(--theme-text-muted)' }}
         >
           Computer Engineering student at Fr. Conceicao Rodrigues College of
@@ -176,7 +198,7 @@ export function Hero() {
         </p>
 
         <div
-          className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
+          className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-4"
           style={{ textShadow: 'none' }}
         >
           <div data-hero-action>
@@ -188,6 +210,9 @@ export function Hero() {
                   href={RESUME_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onPointerEnter={() => scheduleHoverLine('resume-hover')}
+                  onPointerLeave={() => cancelHoverLine('resume-hover')}
+                  onClick={() => playLine('resume-click')}
                 />
               }
               className="h-12 gap-2.5 rounded-2xl px-7 text-base font-semibold shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)] motion-reduce:hover:translate-y-0"
@@ -221,7 +246,7 @@ export function Hero() {
 
         <nav
           aria-label="Social links"
-          className="mt-7 flex flex-wrap items-center justify-center gap-2.5"
+          className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-7"
           style={{ textShadow: 'none' }}
         >
           {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (

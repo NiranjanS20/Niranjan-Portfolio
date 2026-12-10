@@ -1,32 +1,68 @@
 import type { LucideIcon } from 'lucide-react'
+import { Accent } from '@/components/common/Accent'
+import { Display } from '@/components/common/Display'
 import { Reveal } from '@/components/common/Reveal'
+import { Scribble } from '@/components/common/Scribble'
 
 interface SectionHeaderProps {
   id: string
   title: string
   icon: LucideIcon
+  accentWord?: string
 }
 
-export function SectionHeader({ id, title, icon: Icon }: SectionHeaderProps) {
+function renderTitleWithAccent(title: string, accentWord?: string) {
+  const target = accentWord ?? title
+  const idx = title.indexOf(target)
+  if (idx === -1) {
+    return (
+      <Scribble>
+        <Accent>{title}</Accent>
+      </Scribble>
+    )
+  }
+
+  const before = title.slice(0, idx)
+  const after = title.slice(idx + target.length)
+
+  return (
+    <>
+      {before}
+      <Scribble>
+        <Accent>{target}</Accent>
+      </Scribble>
+      {after}
+    </>
+  )
+}
+
+export function SectionHeader({
+  id,
+  title,
+  icon: Icon,
+  accentWord,
+}: SectionHeaderProps) {
   return (
     <Reveal className="mb-8">
-      <div className="glass inline-flex items-center gap-3 px-4 py-2">
+      <div className="glass inline-flex max-w-full flex-wrap items-center gap-3 px-5 py-3">
         <span
           aria-hidden="true"
-          className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl"
+          className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl"
           style={{
             color: 'var(--theme-accent)',
           }}
         >
-          <Icon className="size-5" />
+          <Icon className="size-5 sm:size-6" />
         </span>
-        <h2
+        <Display
+          as="h2"
           id={id}
-          className="text-xl font-bold tracking-tight sm:text-2xl"
+          shadow
+          className="text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl"
           style={{ color: 'var(--theme-text-primary)' }}
         >
-          {title}
-        </h2>
+          {renderTitleWithAccent(title, accentWord)}
+        </Display>
       </div>
     </Reveal>
   )

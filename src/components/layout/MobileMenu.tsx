@@ -24,6 +24,8 @@ interface MobileMenuProps {
   mode: ThemeMode
   activeTheme: ThemeName
   onSelectMode: (mode: ThemeMode) => void
+  bearVisible: boolean
+  onToggleBear: () => void
 }
 
 const FOCUSABLE_SELECTOR =
@@ -39,6 +41,8 @@ export function MobileMenu({
   mode,
   activeTheme,
   onSelectMode,
+  bearVisible,
+  onToggleBear,
 }: MobileMenuProps) {
   const prefersReducedMotion = useReducedMotion()
   const panelRef = useRef<HTMLDivElement>(null)
@@ -252,6 +256,8 @@ export function MobileMenu({
               mode={mode}
               activeTheme={activeTheme}
               onSelectMode={onSelectMode}
+              bearVisible={bearVisible}
+              onToggleBear={onToggleBear}
             />
           </div>
         </div>

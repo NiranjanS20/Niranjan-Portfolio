@@ -1,7 +1,9 @@
 import { Users } from 'lucide-react'
+import { Display } from '@/components/common/Display'
 import { GlassCard } from '@/components/common/GlassCard'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeader } from '@/components/common/SectionHeader'
+import { Sticker } from '@/components/common/Sticker'
 import { Badge } from '@/components/ui/badge'
 import { LEADERSHIP_ACTIVITIES, SECTION_HEADINGS } from '@/lib/portfolioData'
 
@@ -15,6 +17,7 @@ export function Leadership() {
       <SectionHeader
         id="leadership-heading"
         title={SECTION_HEADINGS.leadership}
+        accentWord="Leadership"
         icon={Users}
       />
 
@@ -30,12 +33,20 @@ export function Leadership() {
           >
             <div>
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <h3
-                  className="text-base font-semibold tracking-tight sm:text-lg"
-                  style={{ color: 'var(--theme-text-primary)' }}
-                >
-                  {item.title}
-                </h3>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Display
+                    as="h3"
+                    className="text-base font-semibold sm:text-lg"
+                    style={{ color: 'var(--theme-text-primary)' }}
+                  >
+                    {item.title}
+                  </Display>
+                  {item.id === 'tedxcrce-lead' && (
+                    <Sticker shape="star" rotate={-4}>
+                      TEDxCRCE
+                    </Sticker>
+                  )}
+                </div>
                 {item.period && (
                   <Badge
                     variant="secondary"

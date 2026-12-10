@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import {
   BriefcaseBusiness,
   Camera,
@@ -8,10 +8,14 @@ import {
   MessageSquare,
   Send,
 } from 'lucide-react'
+import { Display } from '@/components/common/Display'
+import { Doodle } from '@/components/common/Doodles'
 import { GlassCard } from '@/components/common/GlassCard'
+import { HiddenFish } from '@/components/common/HiddenFish'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeader } from '@/components/common/SectionHeader'
 import { Button } from '@/components/ui/button'
+import { useVoice } from '@/hooks/useVoice'
 import { CONTACT_DATA, type ContactLinkItem } from '@/lib/portfolioData'
 
 type FieldName = 'name' | 'email' | 'message'
@@ -67,9 +71,31 @@ export function Contact() {
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState<SubmitStatus>('idle')
 
+  const sectionRef = useRef<HTMLElement>(null)
   const nameRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
   const messageRef = useRef<HTMLTextAreaElement>(null)
+  const { playLine, scheduleHoverLine, cancelHoverLine } = useVoice()
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.intersectionRatio >= 0.4)) {
+          observer.disconnect()
+          playLine('contact-enter')
+        }
+      },
+      { threshold: 0.4 },
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [playLine])
 
   const handleBlur = (field: FieldName, value: string) => {
     const error = validateField(field, value)
@@ -161,6 +187,7 @@ export function Contact() {
           }
         }
         setStatus('error')
+        playLine('contact-error')
         return
       }
 
@@ -170,8 +197,10 @@ export function Contact() {
       setWebsite('')
       setErrors({})
       setStatus('success')
+      playLine('contact-sent')
     } catch {
       setStatus('network-error')
+      playLine('contact-error')
     } finally {
       window.clearTimeout(timeoutId)
     }
@@ -182,10 +211,20 @@ export function Contact() {
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
+      className="relative mx-auto w-full max-w-5xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
     >
+      <Doodle
+        variant="star"
+        size={40}
+        className="absolute top-14 right-14 rotate-12"
+      />
+      <HiddenFish
+        fishId="contact"
+        className="absolute top-16 right-4 sm:top-20 sm:right-6"
+      />
       <SectionHeader
         id="contact-heading"
         title={CONTACT_DATA.heading}
@@ -201,12 +240,13 @@ export function Contact() {
           className="flex flex-col justify-between p-6 sm:p-8"
         >
           <div>
-            <h3
-              className="text-xl font-bold tracking-tight sm:text-2xl"
+            <Display
+              as="h3"
+              className="text-base font-semibold sm:text-lg"
               style={{ color: 'var(--theme-text-primary)' }}
             >
               {CONTACT_DATA.inviteHeading}
-            </h3>
+            </Display>
             <p
               className="mt-3 text-sm leading-relaxed sm:text-base"
               style={{ color: 'var(--theme-text-muted)' }}
@@ -246,7 +286,13 @@ export function Contact() {
         </GlassCard>
 
         <GlassCard as="article" className="p-6 sm:p-8">
-          <form onSubmit={handleSubmit} noValidate className="space-y-5">
+          <form
+            onSubmit={handleSubmit}
+            onPointerEnter={() => scheduleHoverLine('contact-hover')}
+            onPointerLeave={() => cancelHoverLine('contact-hover')}
+            noValidate
+            className="space-y-5"
+          >
             <div
               aria-hidden="true"
               className="size-px overflow-hidden"

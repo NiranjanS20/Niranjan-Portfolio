@@ -1,6 +1,6 @@
-import { useRef, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useGsapContext } from '@/hooks/useGsapContext'
-import { gsap } from '@/lib/gsap'
+import { gsap, ScrollTrigger } from '@/lib/gsap'
 
 interface RevealProps {
   children: ReactNode
@@ -12,6 +12,20 @@ interface RevealProps {
 }
 
 const DEFAULT_STAGGER = 0.12
+let refreshTimerId: number | null = null
+
+function scheduleScrollTriggerRefresh() {
+  if (typeof window === 'undefined') {
+    return
+  }
+  if (refreshTimerId !== null) {
+    window.clearTimeout(refreshTimerId)
+  }
+  refreshTimerId = window.setTimeout(() => {
+    refreshTimerId = null
+    ScrollTrigger.refresh()
+  }, 60)
+}
 
 export function Reveal({
   children,
@@ -59,6 +73,10 @@ export function Reveal({
     },
     [stagger, y, scale, duration],
   )
+
+  useEffect(() => {
+    scheduleScrollTriggerRefresh()
+  }, [])
 
   return (
     <div ref={containerRef} className={className}>

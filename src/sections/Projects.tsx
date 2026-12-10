@@ -1,22 +1,393 @@
-import { Code2, ExternalLink, FolderKanban, Sparkles } from 'lucide-react'
-import { GlassCard } from '@/components/common/GlassCard'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from 'react'
+import {
+  Code2,
+  ExternalLink,
+  FolderKanban,
+  Globe,
+  RotateCw,
+} from 'lucide-react'
+import { Display } from '@/components/common/Display'
+import { Doodle } from '@/components/common/Doodles'
+import { HiddenFish } from '@/components/common/HiddenFish'
+import { Note } from '@/components/common/Note'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeader } from '@/components/common/SectionHeader'
+import { Sticker } from '@/components/common/Sticker'
 import { Badge } from '@/components/ui/badge'
-import { PROJECTS, SECTION_HEADINGS } from '@/lib/portfolioData'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useVoice } from '@/hooks/useVoice'
+import type { BearLineId } from '@/lib/bearLines'
+import { PROJECTS, SECTION_HEADINGS, type ProjectItem } from '@/lib/portfolioData'
+import { cn } from '@/lib/utils'
+
+const PROJECT_CUE_MAP: Record<string, BearLineId> = {
+  qidre: 'project-qidre',
+  gridmitra: 'project-gridmitra',
+  moil: 'project-moil',
+  'delphiminds-ai': 'project-delphi',
+}
+
+const PROJECT_TILTS = [-1.2, 0.8, -0.5, 1.1, -0.9, 0.6] as const
+const STICKY_NOTE_DELAY_MS = 400
+
+interface ProjectFlipCardProps {
+  project: ProjectItem
+  index: number
+  prefersReducedMotion: boolean
+  scheduleHoverLine: (id: BearLineId) => void
+  cancelHoverLine: (id: BearLineId) => void
+}
+
+function ProjectFlipCard({
+  project,
+  index,
+  prefersReducedMotion,
+  scheduleHoverLine,
+  cancelHoverLine,
+}: ProjectFlipCardProps) {
+  const [isHovered, setIsHovered] = useState(false)
+  const [manualFlip, setManualFlip] = useState<boolean | null>(null)
+  const [showStickyNote, setShowStickyNote] = useState(false)
+  const stickyTimerRef = useRef<number | null>(null)
+
+  const hoverCueId: BearLineId = PROJECT_CUE_MAP[project.id] ?? 'project-general'
+  const effectiveFlipped = manualFlip !== null ? manualFlip : isHovered
+  const tiltDeg = PROJECT_TILTS[index % PROJECT_TILTS.length]
+
+  useEffect(() => {
+    return () => {
+      if (stickyTimerRef.current !== null) {
+        window.clearTimeout(stickyTimerRef.current)
+      }
+    }
+  }, [])
+
+  const isFinePointer = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'touch') {
+      return false
+    }
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return event.pointerType === 'mouse'
+    }
+    return window.matchMedia('(pointer: fine)').matches
+  }
+
+  const clearStickyTimer = () => {
+    if (stickyTimerRef.current !== null) {
+      window.clearTimeout(stickyTimerRef.current)
+      stickyTimerRef.current = null
+    }
+  }
+
+  const handlePointerEnter = (event: PointerEvent<HTMLElement>) => {
+    scheduleHoverLine(hoverCueId)
+
+    if (project.note) {
+      clearStickyTimer()
+      stickyTimerRef.current = window.setTimeout(() => {
+        stickyTimerRef.current = null
+        setShowStickyNote(true)
+      }, STICKY_NOTE_DELAY_MS)
+    }
+
+    if (isFinePointer(event)) {
+      setIsHovered(true)
+    }
+  }
+
+  const handlePointerLeave = (event: PointerEvent<HTMLElement>) => {
+    cancelHoverLine(hoverCueId)
+    clearStickyTimer()
+    setShowStickyNote(false)
+    if (isFinePointer(event)) {
+      setIsHovered(false)
+      setManualFlip(null)
+    }
+  }
+
+  const handleFlipToggle = () => {
+    setManualFlip((prev) => {
+      const current = prev !== null ? prev : isHovered
+      return !current
+    })
+  }
+
+  const cardSurfaceClass =
+    'glass flip-card-face col-start-1 row-start-1 flex flex-col justify-between p-6 transition-[border-color,background-color,box-shadow] duration-300 ease-out hover:border-[var(--theme-glass-border-hover)] motion-reduce:transition-none'
+
+  return (
+    <article
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      style={{ '--card-tilt': `${tiltDeg}deg` } as CSSProperties}
+      className="project-tilt flip-card relative flex flex-col"
+    >
+      {showStickyNote && project.note && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-4 right-2 z-20 max-w-[calc(100%-1rem)] -rotate-2 rounded-xl px-3 py-2 shadow-sm sm:-right-2 sm:max-w-[210px]"
+          style={{
+            backgroundColor:
+              'color-mix(in srgb, rgba(255, 250, 232, 0.94) 90%, var(--theme-accent) 10%)',
+            WebkitBackdropFilter: 'blur(12px)',
+            backdropFilter: 'blur(12px)',
+            border: '1px solid var(--theme-glass-border)',
+            color: '#18181b',
+          }}
+        >
+          <Note className="block text-xs sm:text-sm">{project.note}</Note>
+        </div>
+      )}
+
+      <div
+        data-flipped={prefersReducedMotion ? 'false' : String(effectiveFlipped)}
+        className="flip-card-inner grid flex-1 grid-cols-1 grid-rows-1"
+      >
+        {/* Front Face */}
+        <div
+          aria-hidden={effectiveFlipped}
+          className={cn(
+            cardSurfaceClass,
+            effectiveFlipped ? 'pointer-events-none' : 'pointer-events-auto',
+            prefersReducedMotion && effectiveFlipped && 'hidden',
+          )}
+        >
+          <div>
+            <div className="flex items-start justify-between gap-2">
+              <Display
+                as="h3"
+                className="min-w-0 text-base font-semibold sm:text-lg"
+                style={{ color: 'var(--theme-text-primary)' }}
+              >
+                {project.name}
+              </Display>
+
+              {(project.recommended || project.featured) && (
+                <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                  {project.recommended && (
+                    <Sticker shape="star" rotate={4}>
+                      Recommended
+                    </Sticker>
+                  )}
+                  {project.featured && (
+                    <Sticker shape="round" rotate={-3}>
+                      Featured
+                    </Sticker>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {project.subtitle && (
+              <p
+                className="mt-1 text-xs font-medium sm:text-sm"
+                style={{ color: 'var(--theme-text-muted)' }}
+              >
+                {project.subtitle}
+              </p>
+            )}
+
+            <p
+              className="mt-3 text-sm leading-relaxed"
+              style={{ color: 'var(--theme-text-muted)' }}
+            >
+              {project.description}
+            </p>
+
+            {project.metrics && project.metrics.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {project.metrics.map((metric) => (
+                  <Badge
+                    key={metric}
+                    variant="outline"
+                    className="rounded-xl px-2.5 py-0.5 text-xs font-medium whitespace-normal"
+                    style={{
+                      borderColor: 'var(--theme-accent)',
+                      color: 'var(--theme-text-primary)',
+                    }}
+                  >
+                    {metric}
+                  </Badge>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div
+            className="mt-5 flex items-center justify-between border-t pt-3"
+            style={{ borderColor: 'var(--theme-glass-border)' }}
+          >
+            <span
+              className="text-xs font-medium"
+              style={{ color: 'var(--theme-text-muted)' }}
+            >
+              {project.stack.slice(0, 2).join(' · ')}
+            </span>
+            <button
+              type="button"
+              aria-pressed={effectiveFlipped}
+              aria-label={`Flip ${project.name} card to stack and links`}
+              tabIndex={effectiveFlipped ? -1 : 0}
+              onClick={handleFlipToggle}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors hover:border-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+              style={{
+                borderColor: 'var(--theme-glass-border)',
+                color: 'var(--theme-accent)',
+              }}
+            >
+              <RotateCw className="size-3.5" aria-hidden="true" />
+              <span>Flip</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Back Face */}
+        <div
+          aria-hidden={!effectiveFlipped}
+          className={cn(
+            cardSurfaceClass,
+            !prefersReducedMotion && 'flip-card-back',
+            effectiveFlipped ? 'pointer-events-auto' : 'pointer-events-none',
+            prefersReducedMotion && !effectiveFlipped && 'hidden',
+          )}
+        >
+          <div>
+            <div className="flex items-start justify-between gap-2">
+              <Display
+                as="h3"
+                className="text-base font-semibold sm:text-lg"
+                style={{ color: 'var(--theme-text-primary)' }}
+              >
+                {project.name}
+              </Display>
+              <span
+                className="text-xs font-medium"
+                style={{ color: 'var(--theme-text-muted)' }}
+              >
+                Tech Stack
+              </span>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {project.stack.map((tech) => (
+                <Badge
+                  key={tech}
+                  variant="secondary"
+                  className="rounded-xl px-2.5 py-0.5 text-xs font-medium"
+                >
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+          </div>
+
+          <div
+            className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3"
+            style={{ borderColor: 'var(--theme-glass-border)' }}
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.name} on GitHub`}
+                tabIndex={effectiveFlipped ? 0 : -1}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]"
+                style={{ color: 'var(--theme-accent)' }}
+              >
+                <Code2 className="size-4" aria-hidden="true" />
+                <span>GitHub</span>
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+              </a>
+
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open live site for ${project.name}`}
+                  tabIndex={effectiveFlipped ? 0 : -1}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]"
+                  style={{ color: 'var(--theme-accent)' }}
+                >
+                  <Globe className="size-4" aria-hidden="true" />
+                  <span>Live</span>
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+
+            <button
+              type="button"
+              aria-pressed={effectiveFlipped}
+              aria-label={`Flip ${project.name} card back to overview`}
+              tabIndex={effectiveFlipped ? 0 : -1}
+              onClick={handleFlipToggle}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors hover:border-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+              style={{
+                borderColor: 'var(--theme-glass-border)',
+                color: 'var(--theme-accent)',
+              }}
+            >
+              <RotateCw className="size-3.5" aria-hidden="true" />
+              <span>Flip</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  )
+}
 
 export function Projects() {
+  const headingRef = useRef<HTMLDivElement>(null)
+  const prefersReducedMotion = useReducedMotion()
+  const { playLine, scheduleHoverLine, cancelHoverLine } = useVoice()
+
+  useEffect(() => {
+    const el = headingRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect()
+          playLine('projects-enter')
+        }
+      },
+      { threshold: 0.5 },
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [playLine])
+
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
+      className="relative mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
     >
-      <SectionHeader
-        id="projects-heading"
-        title={SECTION_HEADINGS.projects}
-        icon={FolderKanban}
+      <Doodle
+        variant="paw"
+        size={42}
+        className="absolute top-12 right-8 -rotate-12"
       />
+      <div ref={headingRef}>
+        <SectionHeader
+          id="projects-heading"
+          title={SECTION_HEADINGS.projects}
+          icon={FolderKanban}
+        />
+      </div>
 
       <Reveal
         stagger
@@ -24,105 +395,22 @@ export function Projects() {
         scale={0.96}
         className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
       >
-        {PROJECTS.map((project) => (
-          <GlassCard
+        {PROJECTS.map((project, index) => (
+          <ProjectFlipCard
             key={project.id}
-            as="article"
-            className="flex flex-col justify-between p-6"
-          >
-            <div>
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h3
-                    className="text-lg font-semibold tracking-tight sm:text-xl"
-                    style={{ color: 'var(--theme-text-primary)' }}
-                  >
-                    {project.name}
-                  </h3>
-                  {project.subtitle && (
-                    <p
-                      className="mt-0.5 text-xs font-medium sm:text-sm"
-                      style={{ color: 'var(--theme-text-muted)' }}
-                    >
-                      {project.subtitle}
-                    </p>
-                  )}
-                </div>
-
-                {project.featured && (
-                  <Badge
-                    className="shrink-0 gap-1 rounded-xl px-2.5 py-0.5 text-xs font-semibold"
-                    style={{
-                      backgroundColor: 'var(--theme-accent)',
-                      color: 'var(--theme-accent-foreground)',
-                    }}
-                  >
-                    <Sparkles className="size-3" aria-hidden="true" />
-                    <span>Featured</span>
-                  </Badge>
-                )}
-              </div>
-
-              <p
-                className="mt-3 text-sm leading-relaxed"
-                style={{ color: 'var(--theme-text-muted)' }}
-              >
-                {project.description}
-              </p>
-
-              {project.metrics && project.metrics.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.metrics.map((metric) => (
-                    <Badge
-                      key={metric}
-                      variant="outline"
-                      className="rounded-xl px-2.5 py-0.5 text-xs font-medium whitespace-normal"
-                      style={{
-                        borderColor: 'var(--theme-accent)',
-                        color: 'var(--theme-text-primary)',
-                      }}
-                    >
-                      {metric}
-                    </Badge>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div className="mt-5 space-y-4">
-              <div className="flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <Badge
-                    key={tech}
-                    variant="secondary"
-                    className="rounded-xl px-2.5 py-0.5 text-xs font-medium"
-                  >
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-
-              <div
-                className="border-t pt-3"
-                style={{ borderColor: 'var(--theme-glass-border)' }}
-              >
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${project.name} on GitHub`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]"
-                  style={{ color: 'var(--theme-accent)' }}
-                >
-                  <Code2 className="size-4" aria-hidden="true" />
-                  <span>GitHub</span>
-                  <ExternalLink className="size-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </GlassCard>
+            project={project}
+            index={index}
+            prefersReducedMotion={prefersReducedMotion}
+            scheduleHoverLine={scheduleHoverLine}
+            cancelHoverLine={cancelHoverLine}
+          />
         ))}
       </Reveal>
+
+      <HiddenFish
+        fishId="projects"
+        className="absolute right-4 bottom-4 sm:right-6 sm:bottom-6"
+      />
     </section>
   )
 }

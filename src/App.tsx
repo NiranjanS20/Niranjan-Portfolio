@@ -1,9 +1,12 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef } from 'react'
 import { BackgroundLayer } from '@/components/background/BackgroundLayer'
 import { ErrorBoundary } from '@/components/common/ErrorBoundary'
 import { GlassCard } from '@/components/common/GlassCard'
 import { Navbar } from '@/components/layout/Navbar'
+import { useBearVisibility } from '@/hooks/useBearVisibility'
+import { useSound } from '@/hooks/useSound'
 import { useTheme } from '@/hooks/useTheme'
+import { stopBearLines, triggerBearLine } from '@/hooks/useVoice'
 import { GITHUB_DATA } from '@/lib/portfolioData'
 import { About } from '@/sections/About'
 import { Hero } from '@/sections/Hero'
@@ -32,6 +35,11 @@ const Education = lazy(() =>
 const Contact = lazy(() =>
   import('@/sections/Contact').then((m) => ({ default: m.Contact })),
 )
+const Polly = lazy(() =>
+  import('@/components/companion/Polly').then((m) => ({
+    default: m.Polly,
+  })),
+)
 
 const VALID_SECTION_IDS = new Set([
   'top',
@@ -46,6 +54,8 @@ const VALID_SECTION_IDS = new Set([
   'education',
   'contact',
 ])
+
+const HIDE_BEAR_DELAY_MS = 2_000
 
 function SectionSpacer({ minHeightClass }: { minHeightClass: string }) {
   return <div aria-hidden="true" className={`w-full ${minHeightClass}`} />
@@ -75,6 +85,66 @@ function GitHubFallback() {
 
 export function App() {
   const { mode, setMode, activeTheme } = useTheme()
+  const { enabled: soundEnabled, toggle: toggleSound } = useSound()
+  const { visible: bearVisible, setVisible: setBearVisible } =
+    useBearVisibility()
+  const hideBearTimerRef = useRef<number | null>(null)
+  const backBearTimerRef = useRef<number | null>(null)
+
+  const handleToggleSound = useCallback(() => {
+    const nextEnabled = !soundEnabled
+    toggleSound()
+    if (nextEnabled) {
+      window.setTimeout(() => {
+        void triggerBearLine('hello')
+      }, 20)
+    }
+  }, [soundEnabled, toggleSound])
+
+  const handleToggleBear = useCallback(() => {
+    if (hideBearTimerRef.current !== null) {
+      window.clearTimeout(hideBearTimerRef.current)
+      hideBearTimerRef.current = null
+    }
+    if (backBearTimerRef.current !== null) {
+      window.clearTimeout(backBearTimerRef.current)
+      backBearTimerRef.current = null
+    }
+
+    if (bearVisible) {
+      if (soundEnabled) {
+        void triggerBearLine('bye', { allowWhileHiding: true })
+        hideBearTimerRef.current = window.setTimeout(() => {
+          hideBearTimerRef.current = null
+          void stopBearLines()
+          setBearVisible(false)
+        }, HIDE_BEAR_DELAY_MS)
+      } else {
+        void stopBearLines()
+        setBearVisible(false)
+      }
+      return
+    }
+
+    setBearVisible(true)
+    if (soundEnabled) {
+      backBearTimerRef.current = window.setTimeout(() => {
+        backBearTimerRef.current = null
+        void triggerBearLine('back')
+      }, 80)
+    }
+  }, [bearVisible, soundEnabled, setBearVisible])
+
+  useEffect(() => {
+    return () => {
+      if (hideBearTimerRef.current !== null) {
+        window.clearTimeout(hideBearTimerRef.current)
+      }
+      if (backBearTimerRef.current !== null) {
+        window.clearTimeout(backBearTimerRef.current)
+      }
+    }
+  }, [])
 
   // Quietly fall back to top if the URL hash points to a non-existent section
   useEffect(() => {
@@ -107,12 +177,20 @@ export function App() {
       </a>
 
       <BackgroundLayer activeTheme={activeTheme} />
-      <Navbar mode={mode} activeTheme={activeTheme} setMode={setMode} />
+      <Navbar
+        mode={mode}
+        activeTheme={activeTheme}
+        setMode={setMode}
+        soundEnabled={soundEnabled}
+        onToggleSound={handleToggleSound}
+        bearVisible={bearVisible}
+        onToggleBear={handleToggleBear}
+      />
 
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative z-10 min-h-screen min-h-dvh overflow-x-clip pb-16 focus:outline-none"
+        className="relative z-10 min-h-screen min-h-dvh overflow-x-clip pb-44 focus:outline-none sm:pb-48"
         style={{ color: 'var(--theme-text-primary)' }}
       >
         <Hero />
@@ -152,6 +230,12 @@ export function App() {
           <Contact />
         </Suspense>
       </main>
+
+      {bearVisible && (
+        <Suspense fallback={null}>
+          <Polly soundEnabled={soundEnabled} />
+        </Suspense>
+      )}
     </>
   )
 }
