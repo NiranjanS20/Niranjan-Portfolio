@@ -980,17 +980,340 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'gridmitra',
     name: 'GridMitra',
-    subtitle: 'Probabilistic Microgrid Reliability Platform',
+    subtitle: 'Community Microgrid Digital Twin & Dispatch OS',
     description:
-      'Probabilistic Microgrid Reliability Platform evaluated with calibrated quantile forecasts.',
+      'Neighbourhood-scale LT-feeder (Challenge 03: Grid Reliability) digital twin pairing LightGBM quantile forecasts, conformal calibration, Gaussian copula scenarios, Pyomo/HiGHS MPC dispatch, and pandapower AC power-flow validation.',
     featured: true,
-    note: 'Forecasts with honest error bars.',
+    note: 'Forecasts with conformal intervals, verified by AC power flow.',
     metrics: [
-      '0.0412 q0.1 and 0.0521 q0.9 pinball loss',
-      '100% calibrated coverage on the benchmark test',
+      'M1–M6 pipeline: LightGBM → CQR (α=0.1) → Copula → HiGHS → pandapower',
+      '32 workflow screens across 8 RBAC roles · IEEE 33-bus 11kV validation',
     ],
-    stack: ['LightGBM', 'Pyomo', 'Newton–Raphson power flow'],
+    stack: [
+      'React 18',
+      'FastAPI',
+      'PostgreSQL / Supabase',
+      'LightGBM',
+      'Pyomo + HiGHS',
+      'pandapower',
+      'pvlib',
+    ],
     githubUrl: 'https://github.com/NiranjanS20/GridMitra',
+    details: {
+      eventBadge: 'Challenge 03 · Grid Reliability (Mohalla Grid)',
+      tagline:
+        'Reliable power, neighbourhood by neighbourhood — closed-loop quantile forecasting, stochastic BESS dispatch, and AC power-flow validation for LT feeders.',
+      overview:
+        'Built October 3–4, 2026 for Challenge 03: Grid Reliability, GridMitra models a neighbourhood-scale 11kV LT feeder (100–300 households, Mohol F-402 digital twin) across 32 workflow screens and 8 RBAC roles, linking a 6-stage Python forecasting/optimization/power-flow pipeline with a FastAPI + PostgreSQL/Supabase ledger backend and custom-CSS React frontend.',
+      scopeSummary:
+        '8 role-scoped navigation surfaces covering resident demand-response nudges, 500 kWh community BESS dispatch, and IEEE 33-bus (11.0 kV) AC electrical checks.',
+      minesHighlight: [
+        'Public & Methodology',
+        'Resident DR Portal',
+        'Operator SCADA & BMS',
+        'Cooperative Governance',
+        'DISCOM View',
+        'Admin & Impact Studio',
+      ],
+      contributors: [
+        'Niranjan Shanbhag (NiranjanS20)',
+        'Vihan Shah',
+        'Manthan Pagaria',
+      ],
+      ownershipLayers: [
+        {
+          layer: 'NiranjanS20 · Backend, DB Schema & M1–M6 Pipeline (commits 5207779, 44e1e4c)',
+          detail:
+            'Authored FastAPI API (/analytics/forecast-and-optimize), RBAC & Supabase/in-memory mock layer, PostgreSQL partitioned telemetry + double-entry ledger SQL, full M1–M6 ML/OR/pandapower modules, and live analytics wiring in OperatorForecastLab.jsx.',
+        },
+        {
+          layer: 'Vihan Shah · React Frontend & Screen Specs (commit abf165c)',
+          detail:
+            'Built the React 18 frontend (32 workflow screens across 8 roles with custom CSS design tokens & SVG ForecastChart), prd.md, IMPLEMENTATION.md, and docs/ screen specifications.',
+        },
+        {
+          layer: 'Manthan Pagaria · Repository Documentation (commit ee90998)',
+          detail:
+            'Authored and updated project documentation in README.md.',
+        },
+      ],
+      headings: {
+        chapter1Eyebrow: 'Chapter 01 · Closed Decision Loop & Core Pipeline',
+        portalsHeading: 'M1–M6 Decision Architecture (Forecast → Validate)',
+        chapter2Eyebrow: 'Chapter 02 · Grid Failure vs GridMitra Protection',
+        chapter2Title: 'Technical Modules & Honest Metric Provenance',
+        benchmarksHeading: 'Implemented Modules & Verification Scope',
+        chapter3Eyebrow: 'Chapter 03 · Simulated Digital Twin & Resident Experience',
+        chapter3Title: 'Mohol F-402 Modeled Outcomes & Demand Response',
+        chapter4Eyebrow: 'Chapter 04 · SCADA Telemetry, Workspaces & Stack',
+        chapter4Title: 'Control Room BMS, 8-Role Flows & Verified Codebase Stack',
+      },
+      images: [
+        {
+          id: 'gridmitra-landing',
+          src: '/projects/gridmitra/landing-page.png',
+          alt: 'GridMitra Energy Intelligence landing screen showing neighbourhood solar rooftops and community battery storage',
+          width: 1349,
+          height: 639,
+          eyebrow: '01 · Neighbourhood Digital Twin',
+          caption:
+            'GridMitra landing portal presenting neighbourhood microgrid resilience across How It Works, Impact Studio, and Methodology.',
+        },
+        {
+          id: 'gridmitra-differences',
+          src: '/projects/gridmitra/differences.png',
+          alt: 'Comparison between Conventional Unmanaged Grid failures and GridMitra 3-hour cloud nowcasting, automated demand shifting, and 500 kWh community BESS',
+          width: 1169,
+          height: 483,
+          eyebrow: '02 · Architectural Shift',
+          caption:
+            'Replacing blind 118% transformer tripping and ₹24/kWh diesel backup with satellite nowcasting, WhatsApp DR shifting, and shared 500 kWh BESS.',
+        },
+        {
+          id: 'gridmitra-performance',
+          src: '/projects/gridmitra/performance.png',
+          alt: 'Simulated Mohol F-402 outcomes across 280 households showing 2.1 hrs weekly outages, 99.8% critical uptime, 88% peak overload, and Rs 14,200/wk diesel savings',
+          width: 1352,
+          height: 597,
+          eyebrow: '03 · Mohol F-402 Simulated Outcomes',
+          caption:
+            'Explicitly labeled modeled Mohol F-402 simulation scenario across 280 households (digital twin demonstration values, not field telemetry).',
+        },
+        {
+          id: 'gridmitra-resident',
+          src: '/projects/gridmitra/resident-view.png',
+          alt: 'Resident portal displaying evening DT-04 feeder stress forecast, Shift and Earn Rs 85 demand-response offer, and 4 BESS-backed critical circuits',
+          width: 1073,
+          height: 635,
+          eyebrow: '04 · Resident DR & Islanding Portal',
+          caption:
+            'Resident view featuring P90 transformer stress warnings, M&V-backed Shift & Earn demand-response incentives, and guaranteed BESS critical-circuit shares.',
+        },
+        {
+          id: 'gridmitra-operator',
+          src: '/projects/gridmitra/operator-view.png',
+          alt: 'Control Room SCADA Battery Health and LFP 16S BMS CAN telemetry screen for Feeder F-402 Mohol 11kV with Auto-Economic Optimization dispatch',
+          width: 1351,
+          height: 643,
+          eyebrow: '05 · Operator SCADA & BMS Telemetry',
+          caption:
+            'Operator Control Room SCADA view for Feeder F-402 (Mohol 11kV) inspecting LFP 16S cell voltages, passive balancing, and optimizer dispatch status.',
+        },
+      ],
+      portals: [
+        {
+          id: 'm1-m2',
+          role: 'M1 / M2 · Quantile Forecasting',
+          audience: 'LightGBM + pvlib',
+          summary:
+            'Predicts P10 / P50 / P90 feeder load and clear-sky-normalized PV generation via lgb.LGBMRegressor(objective="quantile") and pvlib clear-sky GHI.',
+        },
+        {
+          id: 'm3-m4',
+          role: 'M3 / M4 · Uncertainty & Copula Scenarios',
+          audience: 'CQR (α=0.1) + SciPy Copula',
+          summary:
+            'Calibrates intervals with custom NumPy Adaptive Conformal / CQR targeting 90% coverage and samples correlated load/PV gap trajectories via Gaussian Copula.',
+        },
+        {
+          id: 'm5-mpc',
+          role: 'M5 · Scenario MPC Dispatch Optimizer',
+          audience: 'Pyomo + HiGHS LP/MPC',
+          summary:
+            'Solves continuous NonNegativeReals stochastic LP/MPC dispatch via HiGHS (appsi_highs / highspy); labeled MILP in UI copy though implemented with continuous variables.',
+        },
+        {
+          id: 'm6-pf',
+          role: 'M6 · AC Electrical Validation',
+          audience: 'pandapower IEEE 33-bus (11kV)',
+          summary:
+            'Runs Newton–Raphson AC power flow (pp.runpp) on case33bw rescaled to 11.0 kV, checking ±6% voltage limits (0.94–1.06 pu) and <=100% transformer loading.',
+        },
+      ],
+      pillars: [
+        {
+          number: '01',
+          tag: 'M1–M3 Forecast & Uncertainty',
+          title: '3-Hour Satellite Nowcasting & Calibrated Bands',
+          description:
+            'Pairs clear-sky PV normalization with LightGBM quantile intervals and Adaptive Conformal calibration so operators see P90 extreme feeder risk before cloud ramps hit.',
+        },
+        {
+          number: '02',
+          tag: 'M4–M5 Demand Shifting & BESS',
+          title: 'Coordinated Resident Nudges & 500 kWh Storage',
+          description:
+            'Combines WhatsApp/Resident DR shift commitments (e.g. EV charging pause, pre-cooling) with Pyomo/HiGHS stochastic BESS scheduling.',
+        },
+        {
+          number: '03',
+          tag: 'M6 AC Power-Flow Guardrail',
+          title: 'Feeder Voltage & Thermal Validation',
+          description:
+            'Validates candidate schedules through pandapower Newton–Raphson AC power flow (0.94–1.06 pu voltage bounds) before dispatch.',
+        },
+      ],
+      benchmarks: [
+        {
+          id: 'gm-m1-m2',
+          pipeline: 'M1 / M2 · LightGBM Quantile Training',
+          method: 'm1_load_forecast.py & m2_pv_forecast.py (Objective: Quantile)',
+          metrics: [
+            'Trains P10 / P50 / P90 LGBMRegressor models on local CSV/Excel datasets',
+            'Note: Earlier 0.0412/0.0521 pinball figures were hardcoded simulation prints in m2_mohol.py',
+          ],
+          latencyOrNote: 'Code implemented; no evaluation log artifacts committed',
+        },
+        {
+          id: 'gm-m3',
+          pipeline: 'M3 · Adaptive Conformal Calibration',
+          method: 'm3_conformal.py (Custom NumPy CQR)',
+          metrics: [
+            'Targets 90% empirical coverage (α = 0.1)',
+            'Includes runnable __main__ synthetic sine-wave smoke test (100% not formally benchmarked)',
+          ],
+          latencyOrNote: 'Offline evaluation pending real feeder holdout logs',
+        },
+        {
+          id: 'gm-m4-m5',
+          pipeline: 'M4 / M5 · Copula + Pyomo/HiGHS MPC',
+          method: 'm4_scenarios.py + m5_optimizer.py (ScenarioMPC.solve)',
+          metrics: [
+            'SciPy Gaussian Copula correlated residual sampling',
+            'Continuous stochastic LP solved via HiGHS (highspy); UI refers to this as MILP',
+          ],
+          latencyOrNote: 'Runnable __main__ smoke tests verified in ML module',
+        },
+        {
+          id: 'gm-m6',
+          pipeline: 'M6 · AC Power-Flow Sanity Check',
+          method: 'm6_powerflow.py (pandapower pp.runpp on case33bw)',
+          metrics: [
+            'IEEE 33-bus network rescaled to 11.0 kV',
+            'Checks 0.94–1.06 pu (±6%) bus voltage & <=100% transformer limit (MV benchmark proxy)',
+          ],
+          latencyOrNote: 'No automated pytest/frontend test suite committed yet',
+        },
+      ],
+      tools: [
+        {
+          number: '01',
+          category: '32 Workflow Screens · 8 RBAC Roles',
+          name: 'RoleSwitcher Navigation Surfaces',
+          summary:
+            'Switches cleanly across Public, Methodology, Resident, Operator, Cooperative, DISCOM, Admin, and Impact Studio views with mock-<Role> dev/JWT tokens.',
+        },
+        {
+          number: '02',
+          category: 'FastAPI Subprocess Pipeline',
+          name: 'OperatorForecastLab & Live Analytics',
+          summary:
+            'POST /analytics/forecast-and-optimize executes run_inference.py via subprocess.run and streams P10/P50/P90 trajectories to custom SVG ForecastChart.',
+        },
+        {
+          number: '03',
+          category: 'BMS CAN Telemetry View',
+          name: 'Control Room SCADA & Battery Health',
+          summary:
+            'Monitors feeder status (F-402 Mohol 11kV), 16S LFP module cell voltages, passive cell balancing, maintenance tickets, and fairness access.',
+        },
+        {
+          number: '04',
+          category: 'PostgreSQL / Supabase SQL Schema',
+          name: 'Partitioned Telemetry & Double-Entry Ledger',
+          summary:
+            '01_init_gridmitra.sql defines PostGIS + btree_gist extensions, RLS-protected monthly range-partitioned ts.telemetry, and append-only fin.ledger_entry.',
+        },
+        {
+          number: '05',
+          category: 'Resilient Runtime Fallback',
+          name: 'Supabase Client + MockSupabase Store',
+          summary:
+            'Runtime database.py seamlessly falls back to in-memory MockSupabase when external Supabase credentials are absent during demos.',
+        },
+      ],
+      stackLayers: [
+        {
+          id: 'frontend',
+          label: 'Frontend (Verified package.json)',
+          technologies: [
+            'React 18.3.1',
+            'React Router DOM 6.28.0',
+            'Vite 6.0.0',
+            'Lucide React 1.16.0',
+            'Custom CSS + Design Tokens',
+            'Hand-coded SVG Charts (ForecastChart.jsx)',
+          ],
+        },
+        {
+          id: 'backend',
+          label: 'Backend & Auth',
+          technologies: [
+            'FastAPI 0.103.1',
+            'Uvicorn 0.23.2',
+            'Pydantic 2.3.0 / pydantic-settings',
+            'Subprocess ML Runner',
+            '8-Role RBAC + JWT / mock tokens',
+          ],
+        },
+        {
+          id: 'database',
+          label: 'Database & Schema',
+          technologies: [
+            'PostgreSQL / Supabase Client',
+            'PostGIS + uuid-ossp + pgcrypto + btree_gist',
+            'Range-Partitioned ts.telemetry (RLS)',
+            'Double-Entry fin.ledger_entry',
+            'In-memory MockSupabase fallback',
+          ],
+        },
+        {
+          id: 'ml-power',
+          label: 'ML & Power Systems',
+          technologies: [
+            'LightGBM (objective="quantile")',
+            'pvlib (clear-sky GHI)',
+            'Custom NumPy CQR (m3_conformal.py)',
+            'SciPy Gaussian Copula',
+            'Pyomo + HiGHS (appsi_highs / highspy)',
+            'pandapower (Newton–Raphson IEEE 33-bus)',
+            'pandas, numpy, scikit-learn, openpyxl',
+          ],
+        },
+      ],
+      engineeringStats: [
+        {
+          id: 'gm-outage',
+          value: '-91.4%',
+          label: 'Weekly Outage Hours (Simulated Scenario)',
+          detail: 'Mohol F-402 digital twin model: 24.5 hrs unmanaged baseline → 2.1 hrs/wk',
+        },
+        {
+          id: 'gm-uptime',
+          value: '99.8%',
+          label: 'Critical Load Uptime (Simulated Scenario)',
+          detail: '+21.6% improvement backing medical & refrigeration circuits in 280-household model',
+        },
+        {
+          id: 'gm-overload',
+          value: '88%',
+          label: 'Peak Feeder Loading (Simulated Scenario)',
+          detail: '-30% peak relief down from 118% transformer thermal trip threshold',
+        },
+        {
+          id: 'gm-savings',
+          value: '₹14,200/wk',
+          label: 'Diesel Gen-Set Savings (Simulated Scenario)',
+          detail: '18 diesel gen-set run hours avoided weekly in Mohol F-402 modeled scenario',
+        },
+        {
+          id: 'gm-screens',
+          value: '32 Screens',
+          label: 'Implemented Multi-Role Workflows',
+          detail: 'Across 8 RBAC roles wired to FastAPI analytics & PostgreSQL/MockSupabase store',
+        },
+      ],
+    },
   },
   {
     id: 'delphiminds-ai',

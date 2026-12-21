@@ -404,7 +404,8 @@ export function ProjectDeepDive({
   const portalImage = images[0]
   const pillarsImage = images[1]
   const cockpitImage = images[2]
-  const toolsImage = images[3]
+  const secondaryChapter3Image = images.length >= 5 ? images[3] : null
+  const toolsImage = images.length >= 5 ? images[4] : images[3]
 
   const visibleLayers =
     selectedLayer === 'all'
@@ -934,6 +935,14 @@ export function ProjectDeepDive({
                 </div>
               ))}
             </div>
+
+            {secondaryChapter3Image && (
+              <ImageShowcaseCard
+                image={secondaryChapter3Image}
+                onInspect={inspectImage}
+                compact
+              />
+            )}
           </section>
 
           {/* CHAPTER 4: 5 Digital Mine Tools + Interactive Stack Explorer */}
