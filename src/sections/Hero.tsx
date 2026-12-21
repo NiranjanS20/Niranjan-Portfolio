@@ -74,49 +74,49 @@ export function Hero() {
     })
 
     tl.from('[data-hero-pill]', {
-      y: -12,
+      y: -10,
       opacity: 0,
-      duration: 0.5,
+      duration: 0.28,
       ease: 'power2.out',
       clearProps: 'transform',
     })
       .from(
         '[data-hero-name]',
         {
-          x: -40,
+          x: -28,
           opacity: 0,
-          duration: 0.9,
+          duration: 0.48,
           ease: 'power2.out',
           clearProps: 'transform',
         },
-        '-=0.2',
+        '-=0.14',
       )
       .from(
         '[data-hero-intro]',
         {
-          y: 24,
+          y: 16,
           opacity: 0,
-          duration: 0.7,
+          duration: 0.36,
           ease: 'power2.out',
           clearProps: 'transform',
         },
-        '-=0.45',
+        '-=0.28',
       )
       .from(
         '[data-hero-action]',
         {
-          y: 18,
+          y: 12,
           opacity: 0,
-          duration: 0.55,
-          stagger: 0.1,
+          duration: 0.32,
+          stagger: 0.05,
           ease: 'power2.out',
           clearProps: 'transform',
         },
-        '-=0.35',
+        '-=0.24',
       )
   }, [])
 
-  const typedText = useTypewriter(HERO_TITLES, 65, 35, typewriterReady)
+  const typedText = useTypewriter(HERO_TITLES, 48, 24, typewriterReady)
 
   const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
     const contactSection = document.getElementById('contact')

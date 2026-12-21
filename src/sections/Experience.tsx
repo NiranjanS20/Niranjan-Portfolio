@@ -44,16 +44,16 @@ export function Experience() {
     const mm = gsap.matchMedia()
     mm.add('(min-width: 768px)', () => {
       cards.forEach((card, index) => {
-        const fromX = index % 2 === 0 ? -50 : 50
+        const fromX = index % 2 === 0 ? -40 : 40
         gsap.from(card, {
           x: fromX,
           opacity: 0,
-          duration: 0.75,
+          duration: 0.42,
           ease: 'power2.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: card,
-            start: 'top 85%',
+            start: 'top 92%',
             once: true,
           },
         })
@@ -63,14 +63,14 @@ export function Experience() {
     mm.add('(max-width: 767px)', () => {
       cards.forEach((card) => {
         gsap.from(card, {
-          y: 32,
+          y: 20,
           opacity: 0,
-          duration: 0.75,
+          duration: 0.38,
           ease: 'power2.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: card,
-            start: 'top 85%',
+            start: 'top 92%',
             once: true,
           },
         })
@@ -138,7 +138,7 @@ export function Experience() {
                   {item.period && (
                     <Badge
                       variant="secondary"
-                      className="rounded-xl px-2.5 py-0.5 text-xs font-medium"
+                      className="h-auto max-w-full rounded-xl px-2.5 py-1 text-left text-xs font-medium whitespace-normal"
                     >
                       {item.period}
                     </Badge>

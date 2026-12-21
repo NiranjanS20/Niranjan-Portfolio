@@ -159,16 +159,16 @@ export function ProjectDeepDive({
     })
 
     tl.to(shellRef.current, {
-      scale: 0.94,
-      y: 22,
+      scale: 0.96,
+      y: 14,
       opacity: 0,
-      duration: 0.24,
+      duration: 0.16,
       ease: 'power2.in',
     }).to(
       backdropRef.current,
       {
         opacity: 0,
-        duration: 0.22,
+        duration: 0.15,
         ease: 'power2.in',
       },
       '<',
@@ -252,14 +252,20 @@ export function ProjectDeepDive({
         return
       }
 
+      const isCompactViewport = window.innerWidth < 768
       const targetRect = shellEl.getBoundingClientRect()
       let fromVars: gsap.TweenVars = {
-        y: 36,
-        scale: 0.92,
+        y: 18,
+        scale: isCompactViewport ? 0.98 : 0.94,
         opacity: 0,
       }
 
-      if (originRect && targetRect.width > 0 && targetRect.height > 0) {
+      if (
+        !isCompactViewport &&
+        originRect &&
+        targetRect.width > 0 &&
+        targetRect.height > 0
+      ) {
         const dx =
           originRect.left +
           originRect.width / 2 -
@@ -269,11 +275,11 @@ export function ProjectDeepDive({
           originRect.height / 2 -
           (targetRect.top + targetRect.height / 2)
         const scaleX = Math.max(
-          0.24,
+          0.35,
           Math.min(0.96, originRect.width / targetRect.width),
         )
         const scaleY = Math.max(
-          0.2,
+          0.3,
           Math.min(0.96, originRect.height / targetRect.height),
         )
         fromVars = {
@@ -281,7 +287,7 @@ export function ProjectDeepDive({
           y: dy,
           scaleX,
           scaleY,
-          opacity: 0.35,
+          opacity: 0.5,
         }
       }
 
@@ -289,7 +295,11 @@ export function ProjectDeepDive({
       tl.fromTo(
         backdropEl,
         { opacity: 0 },
-        { opacity: 1, duration: 0.36, ease: 'power2.out' },
+        {
+          opacity: 1,
+          duration: isCompactViewport ? 0.16 : 0.22,
+          ease: 'power2.out',
+        },
       )
         .fromTo(
           shellEl,
@@ -301,24 +311,24 @@ export function ProjectDeepDive({
             scaleY: 1,
             scale: 1,
             opacity: 1,
-            duration: 0.58,
-            ease: 'expo.out',
+            duration: isCompactViewport ? 0.22 : 0.34,
+            ease: isCompactViewport ? 'power3.out' : 'expo.out',
             clearProps: 'transform',
           },
-          '<0.03',
+          '<',
         )
         .fromTo(
           shellEl.querySelectorAll('[data-dive-enter]'),
-          { y: 20, opacity: 0 },
+          { y: 12, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.44,
-            stagger: 0.06,
-            ease: 'power3.out',
+            duration: 0.24,
+            stagger: 0.03,
+            ease: 'power2.out',
             clearProps: 'transform,opacity',
           },
-          '-=0.28',
+          '-=0.14',
         )
 
       const chapters = Array.from(
@@ -327,17 +337,17 @@ export function ProjectDeepDive({
       chapters.forEach((chapter) => {
         gsap.fromTo(
           chapter,
-          { y: 28, opacity: 0 },
+          { y: 16, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.52,
+            duration: 0.3,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: chapter,
               scroller: scrollEl,
-              start: 'top 90%',
+              start: 'top 96%',
               once: true,
             },
           },
@@ -427,7 +437,7 @@ export function ProjectDeepDive({
       <div
         ref={backdropRef}
         onClick={handleBackdropClick}
-        className="fixed inset-0 bg-slate-900/45 backdrop-blur-md dark:bg-slate-950/75"
+        className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm md:backdrop-blur-md dark:bg-slate-950/75"
       />
 
       {/* Deep-dive sheet */}

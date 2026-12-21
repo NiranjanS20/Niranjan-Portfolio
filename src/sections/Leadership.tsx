@@ -50,7 +50,7 @@ export function Leadership() {
                 {item.period && (
                   <Badge
                     variant="secondary"
-                    className="shrink-0 rounded-xl px-2.5 py-0.5 text-xs font-medium"
+                    className="h-auto max-w-full shrink-0 rounded-xl px-2.5 py-1 text-left text-xs font-medium whitespace-normal"
                   >
                     {item.period}
                   </Badge>

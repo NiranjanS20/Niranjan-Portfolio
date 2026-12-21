@@ -11,35 +11,37 @@ import { GITHUB_DATA } from '@/lib/portfolioData'
 import { About } from '@/sections/About'
 import { Hero } from '@/sections/Hero'
 
-const Impact = lazy(() =>
-  import('@/sections/Impact').then((m) => ({ default: m.Impact })),
-)
+const loadImpact = () => import('@/sections/Impact')
+const loadExperience = () => import('@/sections/Experience')
+const loadProjects = () => import('@/sections/Projects')
+const loadSkills = () => import('@/sections/Skills')
+const loadGitHub = () => import('@/sections/GitHub')
+const loadLeadership = () => import('@/sections/Leadership')
+const loadEducation = () => import('@/sections/Education')
+const loadFreeKickGame = () => import('@/components/game/FreeKickGame')
+const loadContact = () => import('@/sections/Contact')
+
+const Impact = lazy(() => loadImpact().then((m) => ({ default: m.Impact })))
 const Experience = lazy(() =>
-  import('@/sections/Experience').then((m) => ({ default: m.Experience })),
+  loadExperience().then((m) => ({ default: m.Experience })),
 )
 const Projects = lazy(() =>
-  import('@/sections/Projects').then((m) => ({ default: m.Projects })),
+  loadProjects().then((m) => ({ default: m.Projects })),
 )
-const Skills = lazy(() =>
-  import('@/sections/Skills').then((m) => ({ default: m.Skills })),
-)
-const GitHub = lazy(() =>
-  import('@/sections/GitHub').then((m) => ({ default: m.GitHub })),
-)
+const Skills = lazy(() => loadSkills().then((m) => ({ default: m.Skills })))
+const GitHub = lazy(() => loadGitHub().then((m) => ({ default: m.GitHub })))
 const Leadership = lazy(() =>
-  import('@/sections/Leadership').then((m) => ({ default: m.Leadership })),
+  loadLeadership().then((m) => ({ default: m.Leadership })),
 )
 const Education = lazy(() =>
-  import('@/sections/Education').then((m) => ({ default: m.Education })),
+  loadEducation().then((m) => ({ default: m.Education })),
 )
 const FreeKickGame = lazy(() =>
-  import('@/components/game/FreeKickGame').then((m) => ({
+  loadFreeKickGame().then((m) => ({
     default: m.FreeKickGame,
   })),
 )
-const Contact = lazy(() =>
-  import('@/sections/Contact').then((m) => ({ default: m.Contact })),
-)
+const Contact = lazy(() => loadContact().then((m) => ({ default: m.Contact })))
 const Polly = lazy(() =>
   import('@/components/companion/Polly').then((m) => ({
     default: m.Polly,
@@ -150,6 +152,29 @@ export function App() {
         window.clearTimeout(backBearTimerRef.current)
       }
     }
+  }, [])
+
+  // Prefetch lazy sections on browser idle so scrolling never waits for chunks
+  useEffect(() => {
+    const prefetchAll = () => {
+      void loadImpact()
+      void loadExperience()
+      void loadProjects()
+      void loadSkills()
+      void loadGitHub()
+      void loadLeadership()
+      void loadEducation()
+      void loadFreeKickGame()
+      void loadContact()
+    }
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(prefetchAll, { timeout: 1200 })
+      return () => window.cancelIdleCallback(idleId)
+    }
+
+    const timerId = window.setTimeout(prefetchAll, 600)
+    return () => window.clearTimeout(timerId)
   }, [])
 
   // Quietly fall back to top if the URL hash points to a non-existent section

@@ -26,12 +26,13 @@ import { Badge } from '@/components/ui/badge'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useVoice } from '@/hooks/useVoice'
 import type { BearLineId } from '@/lib/bearLines'
-import { gsap } from '@/lib/gsap'
 import { PROJECTS, SECTION_HEADINGS, type ProjectItem } from '@/lib/portfolioData'
 import { cn } from '@/lib/utils'
 
+const loadProjectDeepDive = () => import('@/components/common/ProjectDeepDive')
+
 const ProjectDeepDive = lazy(() =>
-  import('@/components/common/ProjectDeepDive').then((m) => ({
+  loadProjectDeepDive().then((m) => ({
     default: m.ProjectDeepDive,
   })),
 )
@@ -104,6 +105,10 @@ function ProjectFlipCard({
   }
 
   const handlePointerEnter = (event: PointerEvent<HTMLElement>) => {
+    if (!isFinePointer(event)) {
+      return
+    }
+    void loadProjectDeepDive()
     scheduleHoverLine(hoverCueId)
 
     if (project.note) {
@@ -114,19 +119,18 @@ function ProjectFlipCard({
       }, STICKY_NOTE_DELAY_MS)
     }
 
-    if (isFinePointer(event)) {
-      setIsHovered(true)
-    }
+    setIsHovered(true)
   }
 
   const handlePointerLeave = (event: PointerEvent<HTMLElement>) => {
+    if (!isFinePointer(event)) {
+      return
+    }
     cancelHoverLine(hoverCueId)
     clearStickyTimer()
     setShowStickyNote(false)
-    if (isFinePointer(event)) {
-      setIsHovered(false)
-      setManualFlip(null)
-    }
+    setIsHovered(false)
+    setManualFlip(null)
   }
 
   const handleFlipToggle = () => {
@@ -146,18 +150,6 @@ function ProjectFlipCard({
 
     const cardEl = cardRef.current
     const rect = cardEl ? cardEl.getBoundingClientRect() : null
-    if (cardEl && !prefersReducedMotion) {
-      gsap.fromTo(
-        cardEl,
-        { scale: 0.97 },
-        {
-          scale: 1,
-          duration: 0.25,
-          ease: 'power2.out',
-          clearProps: 'transform',
-        },
-      )
-    }
     onOpenDeepDive(project, rect, triggerEl)
   }
 
@@ -266,12 +258,12 @@ function ProjectFlipCard({
             </p>
 
             {project.metrics && project.metrics.length > 0 && (
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <div className="mt-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
                 {project.metrics.map((metric) => (
                   <Badge
                     key={metric}
                     variant="outline"
-                    className="rounded-xl px-2.5 py-0.5 text-xs font-medium whitespace-normal"
+                    className="h-auto w-full max-w-full justify-start rounded-xl px-3 py-1.5 text-left text-xs leading-snug font-medium whitespace-normal break-words sm:w-fit"
                     style={{
                       borderColor: 'var(--theme-accent)',
                       color: 'var(--theme-text-primary)',
@@ -285,7 +277,7 @@ function ProjectFlipCard({
           </div>
 
           <div
-            className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3"
+            className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t pt-3"
             style={{ borderColor: 'var(--theme-glass-border)' }}
           >
             <span
@@ -294,15 +286,16 @@ function ProjectFlipCard({
             >
               {project.stack.slice(0, 2).join(' · ')}
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {hasDeepDive && (
                 <button
                   type="button"
                   aria-haspopup="dialog"
                   aria-label={`Open ${project.name} deep dive with screenshots and benchmarks`}
                   tabIndex={effectiveFlipped ? -1 : 0}
+                  onPointerDown={() => void loadProjectDeepDive()}
                   onClick={(e) => triggerDeepDive(e.currentTarget)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                  className="inline-flex cursor-pointer touch-manipulation items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
                   style={{
                     backgroundColor: 'var(--theme-accent)',
                     color: 'var(--theme-accent-foreground)',
@@ -318,7 +311,7 @@ function ProjectFlipCard({
                 aria-label={`Flip ${project.name} card to stack and links`}
                 tabIndex={effectiveFlipped ? -1 : 0}
                 onClick={handleFlipToggle}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors hover:border-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                className="inline-flex cursor-pointer touch-manipulation items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--theme-accent)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
                 style={{
                   borderColor: 'var(--theme-glass-border)',
                   color: 'var(--theme-accent)',
@@ -363,7 +356,7 @@ function ProjectFlipCard({
                 <Badge
                   key={tech}
                   variant="secondary"
-                  className="rounded-xl px-2.5 py-0.5 text-xs font-medium"
+                  className="h-auto max-w-full rounded-xl px-2.5 py-1 text-left text-xs font-medium whitespace-normal"
                 >
                   {tech}
                 </Badge>
@@ -414,8 +407,9 @@ function ProjectFlipCard({
                   aria-haspopup="dialog"
                   aria-label={`Open ${project.name} deep dive with screenshots and benchmarks`}
                   tabIndex={effectiveFlipped ? 0 : -1}
+                  onPointerDown={() => void loadProjectDeepDive()}
                   onClick={(e) => triggerDeepDive(e.currentTarget)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                  className="inline-flex cursor-pointer touch-manipulation items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
                   style={{
                     backgroundColor: 'var(--theme-accent)',
                     color: 'var(--theme-accent-foreground)',
@@ -431,7 +425,7 @@ function ProjectFlipCard({
                 aria-label={`Flip ${project.name} card back to overview`}
                 tabIndex={effectiveFlipped ? 0 : -1}
                 onClick={handleFlipToggle}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors hover:border-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                className="inline-flex cursor-pointer touch-manipulation items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--theme-accent)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
                 style={{
                   borderColor: 'var(--theme-glass-border)',
                   color: 'var(--theme-accent)',
@@ -477,8 +471,21 @@ export function Projects() {
   useEffect(() => {
     const el = headingRef.current
     if (!el || typeof IntersectionObserver === 'undefined') {
+      void loadProjectDeepDive()
       return
     }
+
+    // Warm up the Deep Dive modal chunk before the user taps a project card
+    const preloadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          preloadObserver.disconnect()
+          void loadProjectDeepDive()
+        }
+      },
+      { rootMargin: '500px 0px' },
+    )
+    preloadObserver.observe(el)
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -491,7 +498,10 @@ export function Projects() {
     )
 
     observer.observe(el)
-    return () => observer.disconnect()
+    return () => {
+      preloadObserver.disconnect()
+      observer.disconnect()
+    }
   }, [playLine])
 
   return (
@@ -514,9 +524,10 @@ export function Projects() {
       </div>
 
       <Reveal
-        stagger
-        y={30}
-        scale={0.96}
+        stagger={0.05}
+        y={20}
+        scale={0.98}
+        duration={0.38}
         className="grid grid-cols-1 gap-6 md:grid-cols-2"
       >
         {PROJECTS.map((project, index) => (

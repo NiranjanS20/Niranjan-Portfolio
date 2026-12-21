@@ -42,12 +42,12 @@ export function Education() {
               <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                 <Badge
                   variant="secondary"
-                  className="rounded-xl px-3 py-1 text-xs font-medium sm:text-sm"
+                  className="h-auto max-w-full rounded-xl px-3 py-1 text-left text-xs font-medium whitespace-normal sm:text-sm"
                 >
                   {item.period}
                 </Badge>
                 <Badge
-                  className="rounded-xl px-3 py-1 text-xs font-semibold sm:text-sm"
+                  className="h-auto max-w-full rounded-xl px-3 py-1 text-left text-xs font-semibold whitespace-normal sm:text-sm"
                   style={{
                     backgroundColor: 'var(--theme-accent)',
                     color: 'var(--theme-accent-foreground)',

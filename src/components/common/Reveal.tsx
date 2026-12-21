@@ -11,7 +11,7 @@ interface RevealProps {
   duration?: number
 }
 
-const DEFAULT_STAGGER = 0.12
+const DEFAULT_STAGGER = 0.05
 let refreshTimerId: number | null = null
 
 function scheduleScrollTriggerRefresh() {
@@ -31,9 +31,9 @@ export function Reveal({
   children,
   className,
   stagger,
-  y = 40,
+  y = 22,
   scale = 1,
-  duration = 0.8,
+  duration = 0.42,
 }: RevealProps) {
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -66,7 +66,7 @@ export function Reveal({
         ...(useStagger ? { stagger: staggerAmount } : {}),
         scrollTrigger: {
           trigger: container,
-          start: 'top 85%',
+          start: 'top 92%',
           once: true,
         },
       })

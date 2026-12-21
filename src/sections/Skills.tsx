@@ -37,7 +37,7 @@ function DraggableSkillBadge({
     gsap.to(el, {
       x: 0,
       y: 0,
-      duration: 0.65,
+      duration: 0.45,
       ease: 'elastic.out(1, 0.4)',
     })
   }
@@ -157,13 +157,13 @@ export function Skills() {
         {
           y: 0,
           opacity: 1,
-          duration: 0.35,
-          stagger: 0.03,
+          duration: 0.25,
+          stagger: 0.015,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: group,
-            start: 'top 90%',
+            start: 'top 92%',
             once: true,
           },
         },

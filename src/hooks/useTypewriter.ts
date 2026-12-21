@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
-const PAUSE_DURATION_MS = 1800
+const PAUSE_DURATION_MS = 1350
 
 export function useTypewriter(
   strings: readonly string[],
-  typingSpeed = 65,
-  deletingSpeed = 35,
+  typingSpeed = 48,
+  deletingSpeed = 24,
   enabled = true,
 ): string {
   const prefersReducedMotion = useReducedMotion()

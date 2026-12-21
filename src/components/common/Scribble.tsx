@@ -34,11 +34,11 @@ export function Scribble({
 
       gsap.to(path, {
         strokeDashoffset: 0,
-        duration: 0.8,
+        duration: 0.45,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: wrapper,
-          start: 'top 92%',
+          start: 'top 94%',
           once: true,
         },
       })

@@ -40,11 +40,11 @@ export function CountUp({
 
       gsap.to(counter, {
         current: value,
-        duration: 1.6,
+        duration: 1.0,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: triggerEl,
-          start: 'top 85%',
+          start: 'top 92%',
           once: true,
         },
         onUpdate: () => {
