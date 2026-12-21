@@ -1,12 +1,11 @@
 import { useRef, useState, type MouseEvent } from 'react'
+import { FileText, Globe } from 'lucide-react'
 import {
-  BriefcaseBusiness,
-  Camera,
-  Code2,
-  FileText,
-  Globe,
-  Mail,
-} from 'lucide-react'
+  GitHubIcon,
+  GmailIcon,
+  InstagramIcon,
+  LinkedInIcon,
+} from '@/components/common/BrandIcons'
 import { Accent } from '@/components/common/Accent'
 import { Display } from '@/components/common/Display'
 import { Doodle } from '@/components/common/Doodles'
@@ -30,32 +29,37 @@ const SOCIAL_LINKS = [
   {
     label: 'GitHub profile',
     href: 'https://github.com/NiranjanS20',
-    icon: Code2,
+    icon: GitHubIcon,
     external: true,
+    isBrand: true,
   },
   {
     label: 'LinkedIn profile',
     href: 'https://www.linkedin.com/in/niranjan-shanbhag-231676317/',
-    icon: BriefcaseBusiness,
+    icon: LinkedInIcon,
     external: true,
+    isBrand: true,
   },
   {
     label: 'Send email',
     href: 'mailto:nshanbhag345@gmail.com',
-    icon: Mail,
+    icon: GmailIcon,
     external: false,
+    isBrand: true,
   },
   {
     label: 'Instagram profile',
     href: 'https://www.instagram.com/nirxnjxn_03/',
-    icon: Camera,
+    icon: InstagramIcon,
     external: true,
+    isBrand: true,
   },
   {
     label: 'Portfolio website',
     href: 'https://student-portfolio-steel.vercel.app/',
     icon: Globe,
     external: true,
+    isBrand: false,
   },
 ] as const
 
@@ -253,7 +257,7 @@ export function Hero() {
           className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-7"
           style={{ textShadow: 'none' }}
         >
-          {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
+          {SOCIAL_LINKS.map(({ label, href, icon: Icon, external, isBrand }) => (
             <a
               key={label}
               data-hero-action
@@ -265,7 +269,7 @@ export function Hero() {
               className="glass inline-flex size-10 items-center justify-center transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--theme-glass-border-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)] motion-reduce:hover:translate-y-0"
               style={{ color: 'var(--theme-text-primary)' }}
             >
-              <Icon className="size-4" aria-hidden="true" />
+              <Icon className={isBrand ? 'size-5' : 'size-4'} aria-hidden="true" />
             </a>
           ))}
         </nav>

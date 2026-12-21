@@ -10,7 +10,6 @@ import { createPortal } from 'react-dom'
 import {
   ChevronLeft,
   ChevronRight,
-  Code2,
   Cpu,
   ExternalLink,
   Globe,
@@ -22,6 +21,7 @@ import {
   Users,
   X,
 } from 'lucide-react'
+import { GitHubIcon } from '@/components/common/BrandIcons'
 import { Accent } from '@/components/common/Accent'
 import { Display } from '@/components/common/Display'
 import { Note } from '@/components/common/Note'
@@ -480,7 +480,7 @@ export function ProjectDeepDive({
                   color: 'var(--theme-accent)',
                 }}
               >
-                <Code2 className="size-4" aria-hidden="true" />
+                <GitHubIcon monochrome className="size-4" />
                 <span>GitHub</span>
                 <ExternalLink className="size-3.5" aria-hidden="true" />
               </a>

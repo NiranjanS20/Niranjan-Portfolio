@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type ComponentType, type FormEvent } from 'react'
+import { Loader2, MessageSquare, Send } from 'lucide-react'
 import {
-  BriefcaseBusiness,
-  Camera,
-  Code2,
-  Loader2,
-  Mail,
-  MessageSquare,
-  Send,
-} from 'lucide-react'
+  GitHubIcon,
+  GmailIcon,
+  InstagramIcon,
+  LinkedInIcon,
+} from '@/components/common/BrandIcons'
 import { Display } from '@/components/common/Display'
 import { Doodle } from '@/components/common/Doodles'
 import { GlassCard } from '@/components/common/GlassCard'
@@ -24,11 +22,11 @@ type SubmitStatus = 'idle' | 'sending' | 'success' | 'error' | 'network-error'
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const REQUEST_TIMEOUT_MS = 15_000
 
-const LINK_ICONS: Record<ContactLinkItem['id'], typeof Mail> = {
-  email: Mail,
-  linkedin: BriefcaseBusiness,
-  github: Code2,
-  instagram: Camera,
+const LINK_ICONS: Record<ContactLinkItem['id'], ComponentType<{ className?: string }>> = {
+  email: GmailIcon,
+  linkedin: LinkedInIcon,
+  github: GitHubIcon,
+  instagram: InstagramIcon,
 }
 
 function validateField(field: FieldName, value: string): string | undefined {
@@ -267,10 +265,9 @@ export function Contact() {
                   >
                     <span
                       aria-hidden="true"
-                      className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg"
-                      style={{ color: 'var(--theme-accent)' }}
+                      className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-110"
                     >
-                      <Icon className="size-4" />
+                      <Icon className="size-6" />
                     </span>
                     <span className="min-w-0 truncate">{link.display}</span>
                   </a>

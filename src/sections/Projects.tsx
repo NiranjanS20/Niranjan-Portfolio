@@ -9,13 +9,13 @@ import {
   type PointerEvent,
 } from 'react'
 import {
-  Code2,
   ExternalLink,
   FolderKanban,
   Globe,
   Layers,
   RotateCw,
 } from 'lucide-react'
+import { GitHubIcon } from '@/components/common/BrandIcons'
 import { Display } from '@/components/common/Display'
 import { Doodle } from '@/components/common/Doodles'
 import { Note } from '@/components/common/Note'
@@ -385,7 +385,7 @@ function ProjectFlipCard({
                 className="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]"
                 style={{ color: 'var(--theme-accent)' }}
               >
-                <Code2 className="size-4" aria-hidden="true" />
+                <GitHubIcon monochrome className="size-4" />
                 <span>GitHub</span>
                 <ExternalLink className="size-3.5" aria-hidden="true" />
               </a>
