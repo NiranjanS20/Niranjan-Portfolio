@@ -32,6 +32,11 @@ const Leadership = lazy(() =>
 const Education = lazy(() =>
   import('@/sections/Education').then((m) => ({ default: m.Education })),
 )
+const FreeKickGame = lazy(() =>
+  import('@/components/game/FreeKickGame').then((m) => ({
+    default: m.FreeKickGame,
+  })),
+)
 const Contact = lazy(() =>
   import('@/sections/Contact').then((m) => ({ default: m.Contact })),
 )
@@ -52,6 +57,7 @@ const VALID_SECTION_IDS = new Set([
   'github',
   'leadership',
   'education',
+  'top-bin',
   'contact',
 ])
 
@@ -224,6 +230,10 @@ export function App() {
 
         <Suspense fallback={<SectionSpacer minHeightClass="min-h-[260px]" />}>
           <Education />
+        </Suspense>
+
+        <Suspense fallback={<SectionSpacer minHeightClass="min-h-[620px]" />}>
+          <FreeKickGame soundEnabled={soundEnabled} />
         </Suspense>
 
         <Suspense fallback={<SectionSpacer minHeightClass="min-h-[560px]" />}>

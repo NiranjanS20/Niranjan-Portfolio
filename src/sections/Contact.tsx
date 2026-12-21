@@ -11,7 +11,6 @@ import {
 import { Display } from '@/components/common/Display'
 import { Doodle } from '@/components/common/Doodles'
 import { GlassCard } from '@/components/common/GlassCard'
-import { HiddenFish } from '@/components/common/HiddenFish'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeader } from '@/components/common/SectionHeader'
 import { Button } from '@/components/ui/button'
@@ -220,10 +219,6 @@ export function Contact() {
         variant="star"
         size={40}
         className="absolute top-14 right-14 rotate-12"
-      />
-      <HiddenFish
-        fishId="contact"
-        className="absolute top-16 right-4 sm:top-20 sm:right-6"
       />
       <SectionHeader
         id="contact-heading"

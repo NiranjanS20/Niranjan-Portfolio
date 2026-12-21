@@ -194,6 +194,7 @@ export const NAV_LINKS: readonly NavLinkItem[] = [
   { label: 'Skills', href: '#skills', sectionId: 'skills' },
   { label: 'GitHub', href: '#github', sectionId: 'github' },
   { label: 'Education', href: '#education', sectionId: 'education' },
+  { label: 'Top Bin', href: '#top-bin', sectionId: 'top-bin' },
   { label: 'Contact', href: '#contact', sectionId: 'contact' },
 ]
 

@@ -18,7 +18,6 @@ import {
 } from 'lucide-react'
 import { Display } from '@/components/common/Display'
 import { Doodle } from '@/components/common/Doodles'
-import { HiddenFish } from '@/components/common/HiddenFish'
 import { Note } from '@/components/common/Note'
 import { Reveal } from '@/components/common/Reveal'
 import { SectionHeader } from '@/components/common/SectionHeader'
@@ -532,11 +531,6 @@ export function Projects() {
           />
         ))}
       </Reveal>
-
-      <HiddenFish
-        fishId="projects"
-        className="absolute right-4 bottom-4 sm:right-6 sm:bottom-6"
-      />
 
       {activeDeepDive && (
         <Suspense fallback={null}>

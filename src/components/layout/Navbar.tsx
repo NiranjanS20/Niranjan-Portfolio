@@ -242,7 +242,7 @@ export function Navbar({
                     prefersReducedMotion,
                   )
                 }
-                className="rounded-xl px-2 py-1 text-xs font-medium transition-colors duration-200 hover:opacity-80 xl:px-2.5 xl:py-1.5 xl:text-sm"
+                className="whitespace-nowrap rounded-xl px-1.5 py-1 text-xs font-medium transition-colors duration-200 hover:opacity-80 xl:px-2.5 xl:py-1.5 xl:text-sm"
                 style={
                   isActive
                     ? {

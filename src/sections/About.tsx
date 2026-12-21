@@ -2,7 +2,6 @@ import { Accent } from '@/components/common/Accent'
 import { Display } from '@/components/common/Display'
 import { Doodle } from '@/components/common/Doodles'
 import { GlassCard } from '@/components/common/GlassCard'
-import { HiddenFish } from '@/components/common/HiddenFish'
 import { Scribble } from '@/components/common/Scribble'
 
 export function About() {
@@ -124,10 +123,6 @@ export function About() {
           </pre>
         </GlassCard>
       </div>
-      <HiddenFish
-        fishId="about"
-        className="absolute right-4 bottom-4 sm:right-6 sm:bottom-6"
-      />
     </section>
   )
 }

@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Note } from '@/components/common/Note'
-import { useFishGame } from '@/hooks/useFishGame'
 import { useGsapContext } from '@/hooks/useGsapContext'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useActiveSpeech, useVoice } from '@/hooks/useVoice'
@@ -42,13 +40,7 @@ export function Polly({ soundEnabled }: PollyProps) {
   const prefersReducedMotion = useReducedMotion()
   const activeSpeech = useActiveSpeech(soundEnabled)
   const { playLine } = useVoice()
-  const {
-    count: fishCount,
-    total: fishTotal,
-    completionNotice,
-  } = useFishGame()
-  const bubbleText =
-    completionNotice ?? (soundEnabled && activeSpeech ? activeSpeech.text : '')
+  const bubbleText = soundEnabled && activeSpeech ? activeSpeech.text : ''
 
   const [mood, setMood] = useState<BearMood>(() =>
     getInitialMoodForHour(new Date().getHours()),
@@ -1449,16 +1441,6 @@ export function Polly({ soundEnabled }: PollyProps) {
           )}
         </svg>
       </button>
-
-      <div
-        data-testid="fish-counter"
-        className="glass mt-1 inline-flex items-center rounded-full px-2.5 py-0.5 text-xs leading-tight whitespace-nowrap"
-        style={{ color: 'var(--theme-text-primary)' }}
-      >
-        <Note>
-          Fish found: {fishCount} of {fishTotal}
-        </Note>
-      </div>
     </div>
   )
 }
