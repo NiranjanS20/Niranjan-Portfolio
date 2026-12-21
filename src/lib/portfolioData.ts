@@ -7,6 +7,75 @@ export interface ExperienceItem {
   bullets: readonly string[]
 }
 
+export interface ProjectImage {
+  id: string
+  src: string
+  alt: string
+  width: number
+  height: number
+  eyebrow: string
+  caption: string
+}
+
+export interface ProjectRolePortal {
+  id: string
+  role: string
+  audience: string
+  summary: string
+}
+
+export interface ProjectWorkflowPillar {
+  number: string
+  tag: string
+  title: string
+  description: string
+}
+
+export interface ProjectBenchmark {
+  id: string
+  pipeline: string
+  method: string
+  metrics: readonly string[]
+  latencyOrNote: string
+}
+
+export interface ProjectWorkspaceTool {
+  number: string
+  category: string
+  name: string
+  summary: string
+}
+
+export interface ProjectStackLayer {
+  id: string
+  label: string
+  technologies: readonly string[]
+}
+
+export interface ProjectImpactStat {
+  id: string
+  value: string
+  label: string
+  detail: string
+}
+
+export interface ProjectDeepDive {
+  eventBadge: string
+  tagline: string
+  overview: string
+  scopeSummary: string
+  minesHighlight: readonly string[]
+  contributors: readonly string[]
+  ownershipLayers: readonly { layer: string; detail: string }[]
+  images: readonly ProjectImage[]
+  portals: readonly ProjectRolePortal[]
+  pillars: readonly ProjectWorkflowPillar[]
+  benchmarks: readonly ProjectBenchmark[]
+  tools: readonly ProjectWorkspaceTool[]
+  stackLayers: readonly ProjectStackLayer[]
+  engineeringStats: readonly ProjectImpactStat[]
+}
+
 export interface ProjectItem {
   id: string
   name: string
@@ -19,6 +88,7 @@ export interface ProjectItem {
   stack: readonly string[]
   githubUrl: string
   liveUrl?: string
+  details?: ProjectDeepDive
 }
 
 export interface SkillGroup {
@@ -217,13 +287,347 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'moil',
     name: 'MOIL',
-    subtitle: 'Digital Geospatial Intelligence Platform',
+    subtitle: 'Enterprise Geospatial AI & Subsurface Prospectivity Platform',
     description:
-      'Configured backend services and PostgreSQL infrastructure for a geospatial mining intelligence platform, with ML/DL models for prospectivity, production forecasting, and shortfall-risk analysis.',
+      'Enterprise geospatial AI and subsurface prospectivity platform built for Manganese Ore India Limited (SIH 2026 — PS 26009), unifying 2D/3D GNNs, production forecasting, shortfall diagnosis, and IBM compliance.',
     featured: true,
     note: 'Mines, meet machine learning.',
-    stack: ['PostgreSQL', 'ML/DL models', 'Geospatial data'],
+    metrics: [
+      '0.8400 R² / 99.49% 3D GAT cutoff acc',
+      '99.73% 2D prospectivity GNN acc',
+      '-95.3% initial JS wire size',
+    ],
+    stack: [
+      'React 19',
+      'FastAPI',
+      'PostgreSQL/PostGIS',
+      'PyTorch Geometric',
+      'XGBoost',
+      'CatBoost + SHAP',
+      'MapLibre GL',
+      'Three.js',
+    ],
     githubUrl: 'https://github.com/NiranjanS20/MOIL-Intelligence-Platform',
+    details: {
+      eventBadge: 'Smart India Hackathon 2026 · PS 26009',
+      tagline:
+        'Enterprise geospatial AI, 3D subsurface prospectivity, production forecasting, and IBM compliance for Manganese Ore India Limited.',
+      overview:
+        'Built for Manganese Ore India Limited (MOIL) under Smart India Hackathon 2026 (Problem Statement 26009), this platform unifies 2D/3D Graph Neural Networks (GNNs), 36-month exogenous production forecasting, SHAP-explained shortfall diagnosis, and Indian Bureau of Mines (IBM) MCDR compliance tracking inside one role-based web application.',
+      scopeSummary:
+        'Covers 10 active MOIL mines (open-cast and underground across Maharashtra and Madhya Pradesh) across 3 strict JWT RBAC portals.',
+      minesHighlight: [
+        'Dongri Buzurg',
+        'Chikla',
+        'Kandri',
+        'Beldongri',
+        '6 more MOIL leases across MH & MP',
+      ],
+      contributors: [
+        'Niranjan Shanbhag (NiranjanS20)',
+        'Manthan Pagaria (Manthan2907)',
+        'Vihan Shah',
+        'DakShetty',
+      ],
+      ownershipLayers: [
+        {
+          layer: 'Backend & RBAC',
+          detail:
+            'FastAPI async APIs, PyJWT 3-role RBAC (admin, site_manager, industry_viewer), L1 caching, and single-origin serving.',
+        },
+        {
+          layer: 'Database & GIS',
+          detail:
+            'PostgreSQL 16+ with PostGIS (SRID 4326 POINT/POLYGON + GiST spatial indexes), GeoAlchemy2, and Alembic migrations.',
+        },
+        {
+          layer: 'ML/DL & Data Pipeline',
+          detail:
+            '5-stage ML/DL + SHAP + 2D/3D GNN pipeline with rasterio/GeoPandas raster processing and pdfplumber IBM MCDR ingestion.',
+        },
+        {
+          layer: 'Frontend & 3D GIS UI',
+          detail:
+            'React 19 + TypeScript workspace across 3 role portals and 5 operational intelligence tools with MapLibre GL, Three.js, ECharts, and Plotly.',
+        },
+      ],
+      images: [
+        {
+          id: 'landing-portal',
+          src: '/projects/moil/landing-page.png',
+          alt: 'MOIL Digital Mine Portal entry screen showing MOIL Limited branding and Explore Mine action',
+          width: 1024,
+          height: 481,
+          eyebrow: '01 · Portal Entry',
+          caption:
+            'MOIL Digital Mine Portal entry view routing users into role-isolated operational workspaces.',
+        },
+        {
+          id: 'three-pillars',
+          src: '/projects/moil/3-pillars.png',
+          alt: 'What We Are Solving overview: Identify Manganese Potential, Predict Production Shortfalls, Recommend Corrective Actions',
+          width: 1024,
+          height: 471,
+          eyebrow: '02 · Core Intelligence Goals',
+          caption:
+            'From uncertain reserves to predictable production: geological prospectivity, shortfall early warning, and decision support.',
+        },
+        {
+          id: 'site-manager-deck',
+          src: '/projects/moil/site-manager-deck.png',
+          alt: 'Site Manager Operations Cockpit for Dongri Buzurg Mine displaying risk events, DGMS & IBM compliance, production pulse, and active benches matrix',
+          width: 1161,
+          height: 591,
+          eyebrow: '03 · Operations Cockpit',
+          caption:
+            'Site Manager lease cockpit for Dongri Buzurg tracking risk events, 94.2% DGMS & IBM compliance, shift shortfall, and active working benches.',
+        },
+        {
+          id: 'tools-architecture',
+          src: '/projects/moil/tools-mine-operations.png',
+          alt: 'Explore the Tools Available Across Your Mine Operations: Mine Overview, Production Intelligence, Mine Intelligence, Decision Support, and Reports',
+          width: 819,
+          height: 581,
+          eyebrow: '04 · Services & Modules',
+          caption:
+            'Five modular digital mine workspaces covering spatial lease mapping, forecasting, 3D reserve intelligence, interventions, and automated reports.',
+        },
+      ],
+      portals: [
+        {
+          id: 'admin',
+          role: 'Administrator (HQ Executives)',
+          audience: 'Corporate HQ · Global Portfolio',
+          summary:
+            'Global command access to the Admin Control Center and cross-mine Portfolio View across all 10 MOIL operations.',
+        },
+        {
+          id: 'site-manager',
+          role: 'Site Manager (Geologists / Operations)',
+          audience: 'Assigned Lease Scope',
+          summary:
+            'Lease-restricted access to 3D Subsurface Block Models, XGBoost Production Forecasts, active bench matrices, and Corrective Actions.',
+        },
+        {
+          id: 'industry-viewer',
+          role: 'Industry Viewer (B2B Buyers)',
+          audience: 'Sanitized External View',
+          summary:
+            'Sanitized supply-reliability indicators, DGMS/IBM ESG & compliance posture, and quarterly ore availability outlook.',
+        },
+      ],
+      pillars: [
+        {
+          number: '01',
+          tag: 'Geology & Reserves',
+          title: 'Identify Manganese Potential',
+          description:
+            'Fuses 2D remote-sensing rasters (NDVI, LST, Elevation) and 3D drillhole k-NN graphs to map high-grade mineralization zones.',
+        },
+        {
+          number: '02',
+          tag: 'Production Risk',
+          title: 'Predict Production Shortfalls',
+          description:
+            'Models 36-month historical series alongside equipment downtime, weather conditions, and blasting delays to catch shortfalls early.',
+        },
+        {
+          number: '03',
+          tag: 'Decision Support',
+          title: 'Recommend Corrective Actions',
+          description:
+            'Pairs CatBoost predictions with SHAP TreeExplainer to propose schedule adjustments, blasting optimizations, and equipment reallocation.',
+        },
+      ],
+      benchmarks: [
+        {
+          id: '3d-gat',
+          pipeline: '3D Subsurface Engine',
+          method: '3D Graph Attention Network (GAT) on drillhole k-NN graphs',
+          metrics: [
+            'R² = 0.8400',
+            'RMSE = 1.7680 %Mn',
+            'MAE = 1.1858 %Mn',
+            '99.49% acc at ≥20% Mn cutoff (87 TP, 38 FP, 9,862 TN, 13 FN)',
+          ],
+          latencyOrNote: '~1.02s per 10,000 volumetric intervals',
+        },
+        {
+          id: '2d-gnn',
+          pipeline: '2D Prospectivity GNN',
+          method:
+            '2D GAT / GraphSAGE on remote-sensing rasters (NDVI, LST, Elevation)',
+          metrics: [
+            '99.73% accuracy',
+            'RMSE = 0.0433',
+            '10 TP, 8 FP, 2,979 TN, 0 FN',
+          ],
+          latencyOrNote: '~47 ms across 2,997 grid cells',
+        },
+        {
+          id: 'xgboost',
+          pipeline: 'Production Forecaster',
+          method: 'Tuned XGBoost (36-month series with exogenous features)',
+          metrics: [
+            'RMSE = 97.49 t/day',
+            'MAE = 80.57',
+            'MAPE = 10.4%',
+            'Outperforms SARIMAX (107.27), Prophet (201.49), Holt-Winters (212.49)',
+          ],
+          latencyOrNote: '~86 ms per day forecast horizon',
+        },
+        {
+          id: 'catboost-shap',
+          pipeline: 'Corrective Action Engine',
+          method: 'CatBoost + SHAP TreeExplainer',
+          metrics: [
+            '100% acc (F1 = 1.0000) on synthetic rule-engine test split',
+            '16 / 36 / 3 / 13 TPs, 0 FP/FN',
+          ],
+          latencyOrNote: 'Explainable feature attribution per action recommendation',
+        },
+      ],
+      tools: [
+        {
+          number: '01',
+          category: 'Spatial & Lease Mapping',
+          name: 'Mine Overview',
+          summary:
+            'Interactive PostGIS lease boundaries, active pit benches, dewatering sumps, and ROM handling points.',
+        },
+        {
+          number: '02',
+          category: 'Production & Output Trends',
+          name: 'Production Intelligence',
+          summary:
+            '36-month production pulse, shift shortfall alerts, and XGBoost exogenous trajectory comparison.',
+        },
+        {
+          number: '03',
+          category: 'Geological & Reserve Analysis',
+          name: 'Mine Intelligence',
+          summary:
+            '3D Three.js subsurface block visualization and 2D/3D GNN manganese prospectivity heatmaps.',
+        },
+        {
+          number: '04',
+          category: 'Operations & Risk Management',
+          name: 'Decision Support',
+          summary:
+            'SHAP-ranked shortfall drivers paired with actionable corrective interventions and Gemini Copilot insights.',
+        },
+        {
+          number: '05',
+          category: 'Operational & Executive Summaries',
+          name: 'Reports',
+          summary:
+            'Automated Jinja2 + Matplotlib PDF executive dossiers and IBM MCDR compliance exports.',
+        },
+      ],
+      stackLayers: [
+        {
+          id: 'frontend',
+          label: 'Frontend',
+          technologies: [
+            'React 19.2',
+            'TypeScript ~6.0',
+            'Vite 8.2',
+            'Tailwind CSS v4',
+            'React Router DOM 7.18',
+            'Framer Motion',
+            'Lucide React',
+            'oxlint',
+          ],
+        },
+        {
+          id: 'geospatial-3d',
+          label: 'Geospatial, 3D & Viz',
+          technologies: [
+            'MapLibre GL JS 6.11',
+            'Leaflet 1.9 + react-leaflet',
+            'Three.js 0.185',
+            '@react-three/fiber & drei',
+            'ogl',
+            'Apache ECharts 6.1',
+            'Plotly',
+          ],
+        },
+        {
+          id: 'backend-auth',
+          label: 'Backend & Auth',
+          technologies: [
+            'FastAPI',
+            'Uvicorn',
+            'Pydantic v2',
+            'httpx (async)',
+            'PyJWT (3-role RBAC)',
+            'Jinja2 + Matplotlib PDF',
+            'Google Gemini Copilot',
+            'Playwright CDP',
+          ],
+        },
+        {
+          id: 'database',
+          label: 'Database & Spatial',
+          technologies: [
+            'PostgreSQL 16+',
+            'asyncpg',
+            'SQLAlchemy 2.0 Async',
+            'Alembic',
+            'PostGIS (SRID 4326 + GiST)',
+            'GeoAlchemy2',
+          ],
+        },
+        {
+          id: 'ml-dl',
+          label: 'ML/DL & Data Pipeline',
+          technologies: [
+            'PyTorch',
+            'PyTorch Geometric (2D/3D GAT, GraphSAGE)',
+            'XGBoost',
+            'CatBoost',
+            'Scikit-learn',
+            'SHAP TreeExplainer',
+            'Rasterio',
+            'GeoPandas / Fiona / Shapely',
+            'pdfplumber (IBM MCDR)',
+            'Pandas & NumPy',
+          ],
+        },
+      ],
+      engineeringStats: [
+        {
+          id: 'transfer-weight',
+          value: '-87.4%',
+          label: 'Landing Transfer Weight',
+          detail: '10.90 MB → 1.37 MB via route code-splitting & asset optimization',
+        },
+        {
+          id: 'js-wire',
+          value: '-95.3%',
+          label: 'Initial JS Wire Size',
+          detail: '2,588,472 B → 120,802 B on initial load',
+        },
+        {
+          id: 'warm-latency',
+          value: '-75.1%',
+          label: 'Warm Revisit Latency',
+          detail: '243.30 ms → 60.60 ms using role-isolated client L1 cache',
+        },
+        {
+          id: 'cors-preflights',
+          value: '6 → 0',
+          label: 'CORS Preflights',
+          detail: 'Eliminated OPTIONS round-trips via single-origin FastAPI serving',
+        },
+        {
+          id: 'test-coverage',
+          value: '51 + 33',
+          label: 'Verified Tests & Views',
+          detail: '51 passing pytest suites + 33-view multi-role Playwright crawl (0 errors)',
+        },
+      ],
+    },
   },
   {
     id: 'gridmitra',

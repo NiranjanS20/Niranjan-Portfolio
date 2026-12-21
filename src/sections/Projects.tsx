@@ -1,8 +1,11 @@
 import {
+  lazy,
+  Suspense,
   useEffect,
   useRef,
   useState,
   type CSSProperties,
+  type MouseEvent,
   type PointerEvent,
 } from 'react'
 import {
@@ -10,6 +13,7 @@ import {
   ExternalLink,
   FolderKanban,
   Globe,
+  Layers,
   RotateCw,
 } from 'lucide-react'
 import { Display } from '@/components/common/Display'
@@ -23,8 +27,15 @@ import { Badge } from '@/components/ui/badge'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useVoice } from '@/hooks/useVoice'
 import type { BearLineId } from '@/lib/bearLines'
+import { gsap } from '@/lib/gsap'
 import { PROJECTS, SECTION_HEADINGS, type ProjectItem } from '@/lib/portfolioData'
 import { cn } from '@/lib/utils'
+
+const ProjectDeepDive = lazy(() =>
+  import('@/components/common/ProjectDeepDive').then((m) => ({
+    default: m.ProjectDeepDive,
+  })),
+)
 
 const PROJECT_CUE_MAP: Record<string, BearLineId> = {
   qidre: 'project-qidre',
@@ -42,6 +53,11 @@ interface ProjectFlipCardProps {
   prefersReducedMotion: boolean
   scheduleHoverLine: (id: BearLineId) => void
   cancelHoverLine: (id: BearLineId) => void
+  onOpenDeepDive: (
+    project: ProjectItem,
+    originRect: DOMRect | null,
+    triggerEl: HTMLElement | null,
+  ) => void
 }
 
 function ProjectFlipCard({
@@ -50,12 +66,15 @@ function ProjectFlipCard({
   prefersReducedMotion,
   scheduleHoverLine,
   cancelHoverLine,
+  onOpenDeepDive,
 }: ProjectFlipCardProps) {
   const [isHovered, setIsHovered] = useState(false)
   const [manualFlip, setManualFlip] = useState<boolean | null>(null)
   const [showStickyNote, setShowStickyNote] = useState(false)
+  const cardRef = useRef<HTMLElement>(null)
   const stickyTimerRef = useRef<number | null>(null)
 
+  const hasDeepDive = Boolean(project.details)
   const hoverCueId: BearLineId = PROJECT_CUE_MAP[project.id] ?? 'project-general'
   const effectiveFlipped = manualFlip !== null ? manualFlip : isHovered
   const tiltDeg = PROJECT_TILTS[index % PROJECT_TILTS.length]
@@ -118,15 +137,62 @@ function ProjectFlipCard({
     })
   }
 
+  const triggerDeepDive = (triggerEl: HTMLElement | null) => {
+    if (!project.details) {
+      return
+    }
+    cancelHoverLine(hoverCueId)
+    clearStickyTimer()
+    setShowStickyNote(false)
+
+    const cardEl = cardRef.current
+    const rect = cardEl ? cardEl.getBoundingClientRect() : null
+    if (cardEl && !prefersReducedMotion) {
+      gsap.fromTo(
+        cardEl,
+        { scale: 0.97 },
+        {
+          scale: 1,
+          duration: 0.25,
+          ease: 'power2.out',
+          clearProps: 'transform',
+        },
+      )
+    }
+    onOpenDeepDive(project, rect, triggerEl)
+  }
+
+  const handleCardClick = (event: MouseEvent<HTMLElement>) => {
+    if (!hasDeepDive) {
+      return
+    }
+    if (
+      event.target instanceof Element &&
+      event.target.closest('a, button')
+    ) {
+      return
+    }
+    triggerDeepDive(
+      cardRef.current?.querySelector<HTMLElement>(
+        'button[aria-haspopup="dialog"]',
+      ) ?? null,
+    )
+  }
+
   const cardSurfaceClass =
     'glass flip-card-face col-start-1 row-start-1 flex flex-col justify-between p-6 transition-[border-color,background-color,box-shadow] duration-300 ease-out hover:border-[var(--theme-glass-border-hover)] motion-reduce:transition-none'
 
   return (
     <article
+      ref={cardRef}
+      onClick={handleCardClick}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       style={{ '--card-tilt': `${tiltDeg}deg` } as CSSProperties}
-      className="project-tilt flip-card relative flex flex-col"
+      className={cn(
+        'project-tilt flip-card relative flex flex-col',
+        hasDeepDive && 'cursor-pointer',
+      )}
     >
       {showStickyNote && project.note && (
         <div
@@ -220,7 +286,7 @@ function ProjectFlipCard({
           </div>
 
           <div
-            className="mt-5 flex items-center justify-between border-t pt-3"
+            className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3"
             style={{ borderColor: 'var(--theme-glass-border)' }}
           >
             <span
@@ -229,21 +295,40 @@ function ProjectFlipCard({
             >
               {project.stack.slice(0, 2).join(' · ')}
             </span>
-            <button
-              type="button"
-              aria-pressed={effectiveFlipped}
-              aria-label={`Flip ${project.name} card to stack and links`}
-              tabIndex={effectiveFlipped ? -1 : 0}
-              onClick={handleFlipToggle}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors hover:border-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
-              style={{
-                borderColor: 'var(--theme-glass-border)',
-                color: 'var(--theme-accent)',
-              }}
-            >
-              <RotateCw className="size-3.5" aria-hidden="true" />
-              <span>Flip</span>
-            </button>
+            <div className="flex items-center gap-2">
+              {hasDeepDive && (
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-label={`Open ${project.name} deep dive with screenshots and benchmarks`}
+                  tabIndex={effectiveFlipped ? -1 : 0}
+                  onClick={(e) => triggerDeepDive(e.currentTarget)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                  style={{
+                    backgroundColor: 'var(--theme-accent)',
+                    color: 'var(--theme-accent-foreground)',
+                  }}
+                >
+                  <Layers className="size-3.5" aria-hidden="true" />
+                  <span>Deep Dive</span>
+                </button>
+              )}
+              <button
+                type="button"
+                aria-pressed={effectiveFlipped}
+                aria-label={`Flip ${project.name} card to stack and links`}
+                tabIndex={effectiveFlipped ? -1 : 0}
+                onClick={handleFlipToggle}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors hover:border-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                style={{
+                  borderColor: 'var(--theme-glass-border)',
+                  color: 'var(--theme-accent)',
+                }}
+              >
+                <RotateCw className="size-3.5" aria-hidden="true" />
+                <span>Flip</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -323,21 +408,40 @@ function ProjectFlipCard({
               )}
             </div>
 
-            <button
-              type="button"
-              aria-pressed={effectiveFlipped}
-              aria-label={`Flip ${project.name} card back to overview`}
-              tabIndex={effectiveFlipped ? 0 : -1}
-              onClick={handleFlipToggle}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors hover:border-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
-              style={{
-                borderColor: 'var(--theme-glass-border)',
-                color: 'var(--theme-accent)',
-              }}
-            >
-              <RotateCw className="size-3.5" aria-hidden="true" />
-              <span>Flip</span>
-            </button>
+            <div className="flex items-center gap-2">
+              {hasDeepDive && (
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-label={`Open ${project.name} deep dive with screenshots and benchmarks`}
+                  tabIndex={effectiveFlipped ? 0 : -1}
+                  onClick={(e) => triggerDeepDive(e.currentTarget)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                  style={{
+                    backgroundColor: 'var(--theme-accent)',
+                    color: 'var(--theme-accent-foreground)',
+                  }}
+                >
+                  <Layers className="size-3.5" aria-hidden="true" />
+                  <span>Deep Dive</span>
+                </button>
+              )}
+              <button
+                type="button"
+                aria-pressed={effectiveFlipped}
+                aria-label={`Flip ${project.name} card back to overview`}
+                tabIndex={effectiveFlipped ? 0 : -1}
+                onClick={handleFlipToggle}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors hover:border-[var(--theme-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                style={{
+                  borderColor: 'var(--theme-glass-border)',
+                  color: 'var(--theme-accent)',
+                }}
+              >
+                <RotateCw className="size-3.5" aria-hidden="true" />
+                <span>Flip</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -347,8 +451,29 @@ function ProjectFlipCard({
 
 export function Projects() {
   const headingRef = useRef<HTMLDivElement>(null)
+  const lastTriggerRef = useRef<HTMLElement | null>(null)
   const prefersReducedMotion = useReducedMotion()
   const { playLine, scheduleHoverLine, cancelHoverLine } = useVoice()
+  const [activeDeepDive, setActiveDeepDive] = useState<{
+    project: ProjectItem
+    originRect: DOMRect | null
+  } | null>(null)
+
+  const handleOpenDeepDive = (
+    project: ProjectItem,
+    originRect: DOMRect | null,
+    triggerEl: HTMLElement | null,
+  ) => {
+    lastTriggerRef.current = triggerEl
+    setActiveDeepDive({ project, originRect })
+  }
+
+  const handleCloseDeepDive = () => {
+    setActiveDeepDive(null)
+    window.requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus()
+    })
+  }
 
   useEffect(() => {
     const el = headingRef.current
@@ -403,6 +528,7 @@ export function Projects() {
             prefersReducedMotion={prefersReducedMotion}
             scheduleHoverLine={scheduleHoverLine}
             cancelHoverLine={cancelHoverLine}
+            onOpenDeepDive={handleOpenDeepDive}
           />
         ))}
       </Reveal>
@@ -411,6 +537,16 @@ export function Projects() {
         fishId="projects"
         className="absolute right-4 bottom-4 sm:right-6 sm:bottom-6"
       />
+
+      {activeDeepDive && (
+        <Suspense fallback={null}>
+          <ProjectDeepDive
+            project={activeDeepDive.project}
+            originRect={activeDeepDive.originRect}
+            onClose={handleCloseDeepDive}
+          />
+        </Suspense>
+      )}
     </section>
   )
 }
