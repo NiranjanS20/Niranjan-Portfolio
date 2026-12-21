@@ -1,5 +1,5 @@
 import { useRef, useState, type MouseEvent } from 'react'
-import { FileText, Globe } from 'lucide-react'
+import { FileText } from 'lucide-react'
 import {
   GitHubIcon,
   GmailIcon,
@@ -31,35 +31,24 @@ const SOCIAL_LINKS = [
     href: 'https://github.com/NiranjanS20',
     icon: GitHubIcon,
     external: true,
-    isBrand: true,
   },
   {
     label: 'LinkedIn profile',
     href: 'https://www.linkedin.com/in/niranjan-shanbhag-231676317/',
     icon: LinkedInIcon,
     external: true,
-    isBrand: true,
   },
   {
     label: 'Send email',
     href: 'mailto:nshanbhag345@gmail.com',
     icon: GmailIcon,
     external: false,
-    isBrand: true,
   },
   {
     label: 'Instagram profile',
     href: 'https://www.instagram.com/nirxnjxn_03/',
     icon: InstagramIcon,
     external: true,
-    isBrand: true,
-  },
-  {
-    label: 'Portfolio website',
-    href: 'https://student-portfolio-steel.vercel.app/',
-    icon: Globe,
-    external: true,
-    isBrand: false,
   },
 ] as const
 
@@ -257,7 +246,7 @@ export function Hero() {
           className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-7"
           style={{ textShadow: 'none' }}
         >
-          {SOCIAL_LINKS.map(({ label, href, icon: Icon, external, isBrand }) => (
+          {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
             <a
               key={label}
               data-hero-action
@@ -269,7 +258,7 @@ export function Hero() {
               className="glass inline-flex size-10 items-center justify-center transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--theme-glass-border-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)] motion-reduce:hover:translate-y-0"
               style={{ color: 'var(--theme-text-primary)' }}
             >
-              <Icon className={isBrand ? 'size-5' : 'size-4'} aria-hidden="true" />
+              <Icon className="size-5" aria-hidden="true" />
             </a>
           ))}
         </nav>
