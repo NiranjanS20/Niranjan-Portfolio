@@ -75,7 +75,7 @@ function ProjectFlipCard({
   const stickyTimerRef = useRef<number | null>(null)
 
   const hasDeepDive = Boolean(project.details)
-  const previewImage = project.details?.images?.[0]
+  const previewImage = project.previewImage ?? project.details?.images?.[0]
   const hoverCueId: BearLineId = PROJECT_CUE_MAP[project.id] ?? 'project-general'
   const effectiveFlipped = manualFlip !== null ? manualFlip : isHovered
   const tiltDeg = PROJECT_TILTS[index % PROJECT_TILTS.length]

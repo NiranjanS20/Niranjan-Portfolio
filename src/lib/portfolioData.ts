@@ -101,6 +101,7 @@ export interface ProjectItem {
   stack: readonly string[]
   githubUrl: string
   liveUrl?: string
+  previewImage?: ProjectImage
   details?: ProjectDeepDive
 }
 
@@ -1326,6 +1327,16 @@ export const PROJECTS: readonly ProjectItem[] = [
     note: 'Career advice, one resume at a time.',
     stack: ['JavaScript', 'PostgreSQL', 'Gemini/Groq APIs'],
     githubUrl: 'https://github.com/NiranjanS20/DelphiMinds-AI',
+    previewImage: {
+      id: 'delphiminds-landing',
+      src: '/projects/delphiminds/landing-page.png',
+      alt: 'DelphiMinds 2.0 landing screen showing Your AI-Powered Career Intelligence Engine headline with Get Started and Try Demo buttons',
+      width: 1356,
+      height: 638,
+      eyebrow: '01 · Career Engine',
+      caption:
+        'DelphiMinds 2.0 landing page introducing resume analysis, skill gap detection, growth roadmaps, and AI career mentor chat.',
+    },
   },
 ]
 
