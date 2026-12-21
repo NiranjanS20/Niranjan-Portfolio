@@ -59,6 +59,18 @@ export interface ProjectImpactStat {
   detail: string
 }
 
+export interface ProjectDeepDiveHeadings {
+  chapter1Eyebrow?: string
+  portalsHeading?: string
+  chapter2Eyebrow?: string
+  chapter2Title?: string
+  benchmarksHeading?: string
+  chapter3Eyebrow?: string
+  chapter3Title?: string
+  chapter4Eyebrow?: string
+  chapter4Title?: string
+}
+
 export interface ProjectDeepDive {
   eventBadge: string
   tagline: string
@@ -74,6 +86,7 @@ export interface ProjectDeepDive {
   tools: readonly ProjectWorkspaceTool[]
   stackLayers: readonly ProjectStackLayer[]
   engineeringStats: readonly ProjectImpactStat[]
+  headings?: ProjectDeepDiveHeadings
 }
 
 export interface ProjectItem {
@@ -264,25 +277,360 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'qidre',
     name: 'QIDRE',
-    subtitle: 'Quantum-Inspired Dynamic Routing Engine',
+    subtitle: 'Quantum-Inspired Dynamic Route Engine',
     description:
-      'Quantum-Inspired Dynamic Routing Engine benchmarked against GA and ACO baselines.',
+      'Multi-objective fleet routing & dynamic traffic optimization platform for Mumbai MMR (SIH26137), pairing Macro-QPSO / Micro-QAOA with EV/ICE thermodynamic physics and driver workload equity.',
     featured: true,
     recommended: true,
-    note: 'Twelve percent shorter routes. Still counting.',
+    note: '39,281 Mumbai intersections, balanced with physics.',
     metrics: [
-      '12.3% lower route distance',
-      '14.4% lower travel time',
+      '39,281 MMR nodes · 87,485 directed edges',
+      '25/25 pytest API & eco-physics tests passing',
     ],
     stack: [
+      'React 19',
       'FastAPI',
-      'PostgreSQL/PostGIS',
       'NetworkX',
-      'Redis',
-      'QPSO',
-      'Qiskit',
+      'OSMnx',
+      'QPSO + Qiskit',
+      'MapLibre GL',
+      'SSE Streaming',
     ],
     githubUrl: 'https://github.com/NiranjanS20/QIDRE',
+    details: {
+      eventBadge: 'SIH Problem Statement SIH26137 · Mumbai MMR',
+      tagline:
+        'Optimize Every Delivery. Move More with Less — Hybrid Macro-QPSO / Micro-QAOA routing with closed-loop EV/ICE physics and Mumbai operational resilience.',
+      overview:
+        'Built between September 25 and October 23, 2026 across 21 commits for the Mumbai Metropolitan Region (MMR), QIDRE solves multi-vehicle capacity-constrained routing using delta-potential Macro-QPSO, local Micro-QAOA sub-tour refinement on Qiskit Aer / IBM Quantum Runtime, live TomTom traffic, and SSE async job streaming over cached OpenStreetMap .graphml networks (no database required).',
+      scopeSummary:
+        '6 cached Mumbai MMR road graphs totaling 39,281 nodes and 87,485 directed edges with 2D KDTree + Contraction Hierarchies distance oracle.',
+      minesHighlight: [
+        'BKC (9,626 nodes)',
+        'Andheri (8,489 nodes)',
+        'Lower Parel (6,252 nodes)',
+        'Borivali (5,938 nodes)',
+        'Powai (5,351 nodes)',
+        'Churchgate (3,625 nodes)',
+      ],
+      contributors: [
+        'Niranjan Shanbhag (NiranjanS20)',
+        'DakShetty',
+        'Manthan Pagaria (Manthan2907)',
+      ],
+      ownershipLayers: [
+        {
+          layer: 'NiranjanS20 · Frontend Views & Docs (3 commits)',
+          detail:
+            'Built multi-page React 19 UI views (StitchApp.tsx & multi-workspace pages) alongside project documentation.',
+        },
+        {
+          layer: 'DakShetty · FastAPI, Graphs & Core Solvers (9 commits)',
+          detail:
+            'FastAPI backend, OSMnx road-graph loader, KDTree + Contraction Hierarchies oracle, core QPSO solver, GA/ACO/ILP/Clarke-Wright baselines, TomTom traffic refresh, and map integration.',
+        },
+        {
+          layer: 'Manthan2907 · Hybrid QAOA, Physics & Ops A–D (9 commits)',
+          detail:
+            'Macro-QPSO / Micro-QAOA decomposition (Qiskit Aer + IBM Quantum Runtime), QSVR traffic ML, FleetEnergyEngine, TurnAnalyzer, Gini equity penalty, Operations Intelligence Modules A–D, and eco-cognitive pytest suite.',
+        },
+      ],
+      headings: {
+        chapter1Eyebrow: 'Chapter 01 · Origin, MMR Network & Architecture',
+        portalsHeading: 'Hybrid Quantum & Eco-Cognitive Core',
+        chapter2Eyebrow: 'Chapter 02 · Live Route Comparison & Solver Benchmarks',
+        chapter2Title: 'Multi-Objective Metaheuristics vs Classical Baselines',
+        benchmarksHeading: 'Solver Architecture & Reported Benchmarks (README.md)',
+        chapter3Eyebrow: 'Chapter 03 · Weather, Festive & Driver Wellbeing',
+        chapter3Title: 'Verified Eco-Cognitive Physics, Equity & Pytest Coverage',
+        chapter4Eyebrow: 'Chapter 04 · Scenario Simulator, MMR Zones & Full Stack',
+        chapter4Title: 'Six Mumbai Corridors, Stress-Testing & Tech Stack',
+      },
+      images: [
+        {
+          id: 'qidre-landing',
+          src: '/projects/qidre/landing-page.png',
+          alt: 'QIDRE Quantum Route Engine landing screen detailing Point-to-Point, Fleet Engine, Thermodynamic Physics, and Driver Ergonomics',
+          width: 1351,
+          height: 642,
+          eyebrow: '01 · Engine Overview',
+          caption:
+            'QIDRE home view highlighting real-time OpenStreetMap + TomTom traffic fusion, QPSO sampling, thermodynamic energy, and driver ergonomics.',
+        },
+        {
+          id: 'qidre-maps',
+          src: '/projects/qidre/maps.png',
+          alt: 'QIDRE Compare Routes view plotting BKC to Santacruz East on MapLibre GL with CARTO dark tiles and distance vs time comparison',
+          width: 1366,
+          height: 636,
+          eyebrow: '02 · Route Comparison',
+          caption:
+            'Interactive MapLibre GL + CARTO corridor comparison between shortest physical distance and live traffic-weighted fastest paths in BKC, Mumbai.',
+        },
+        {
+          id: 'qidre-wellbeing',
+          src: '/projects/qidre/situation-consider.png',
+          alt: 'Modules A and B: Weather & Festive Delay Engine for Mumbai zones and Driver Workload Strain Index with Gini fairness rebalance',
+          width: 1348,
+          height: 633,
+          eyebrow: '03 · Weather & Driver WSI',
+          caption:
+            'Modules A & B: Mumbai Monsoon/Festive delay multipliers across 6 zones paired with Driver Workload Strain Index (Gini <= 0.15 equity threshold).',
+        },
+        {
+          id: 'qidre-what-if',
+          src: '/projects/qidre/what-if.png',
+          alt: 'Modules C and D: Heavy Monsoon Scenario Simulator, Mumbai Arterial Waterlogging Radar, and ranked Corrective Action Tips',
+          width: 1345,
+          height: 641,
+          eyebrow: '04 · What-If Simulator',
+          caption:
+            'Modules C & D: Heavy Monsoon 5 PM stress-test, waterlogging radar (Milan Subway, Hindmata), P90 bounds, and ranked mitigation tips.',
+        },
+      ],
+      portals: [
+        {
+          id: 'macro-qpso',
+          role: 'Macro-QPSO City Assignment',
+          audience: 'Tier 1 · Global Search',
+          summary:
+            'Assigns stops across the city graph with delta-potential quantum tunneling and dynamic β-annealing (1.0 → 0.4) modulated by traffic volatility.',
+        },
+        {
+          id: 'micro-qaoa',
+          role: 'Micro-QAOA Local Refinement',
+          audience: 'Tier 2 · <= 64 Qubits',
+          summary:
+            'Compiles dense clusters (4–8 stops within <= 2.0 km) into a QUBO TSP Hamiltonian (p=2 depth, COBYLA, 1,024 shots) on Qiskit Aer / IBM Quantum Runtime with NN fallback.',
+        },
+        {
+          id: 'fitness-5',
+          role: '5-Term Multi-Objective Fitness',
+          audience: 'Pareto Archive Balance',
+          summary:
+            'Simultaneously balances Travel Time (0.35), Physical Distance (0.15), Thermodynamic Energy (0.25), and Driver Cognitive Strain (0.25).',
+        },
+        {
+          id: 'eco-turn',
+          role: 'Closed-Loop EV/ICE Physics & Equity',
+          audience: 'FleetEnergy + TurnAnalyzer',
+          summary:
+            'Models 55% EV regen capture, 1.8 kW HVAC crawl draw, India left-hand-drive unprotected right-turn penalties, and Gini <= 0.15 workload caps.',
+        },
+      ],
+      pillars: [
+        {
+          number: '01',
+          tag: 'Module A · Delay Engine',
+          title: 'Weather & Festive Disruption Modeling',
+          description:
+            'Applies calibrated Mumbai corridor delay multipliers across Clear, Light Rain, Heavy Monsoon, Heatwave, Ganesh Visarjan, and Diwali Peak regimes.',
+        },
+        {
+          number: '02',
+          tag: 'Module B · Equity Guard',
+          title: 'Driver Workload Strain Index (WSI)',
+          description:
+            'Tracks route strain, break deficits, and fleet Gini coefficient (<= 0.15 target) under DPDP Act 2023 safeguards to rebalance high-stress routes.',
+        },
+        {
+          number: '03',
+          tag: 'Modules C & D · Resilience',
+          title: 'What-If Simulator & Arterial Radar',
+          description:
+            'Stress-tests EV breakdowns and flood bottlenecks (Milan Subway, Hindmata) with P90 duration bounds and confidence-scored mitigation actions.',
+        },
+      ],
+      benchmarks: [
+        {
+          id: 'qidre-n25',
+          pipeline: 'Small Fleet Scale (N = 25 Stops)',
+          method: 'QIDRE QPSO vs Exact ILP (MTZ via PuLP) — README benchmark',
+          metrics: [
+            '+0.41% optimality gap vs Exact ILP',
+            '43.5× faster execution (0.34s vs 14.80s)',
+          ],
+          latencyOrNote: 'Sub-second near-exact convergence',
+        },
+        {
+          id: 'qidre-n100-n250',
+          pipeline: 'Medium & Large Scale (N = 100 / 250)',
+          method: 'QIDRE QPSO vs GA & ACO baselines — README benchmark',
+          metrics: [
+            'N=100: 1.42s vs GA 5.39s (3.80× faster, 11.02% shorter) & ACO 6.80s',
+            'N=250: 2.18s vs GA 14.20s & ACO 18.40s',
+          ],
+          latencyOrNote: 'Pareto archive avoids premature convergence',
+        },
+        {
+          id: 'qidre-qsvr',
+          pipeline: 'Tier 2 Traffic Predictor (QSVR)',
+          method: 'Quantum Support Vector Regressor + Scikit-learn pipeline — README benchmark',
+          metrics: ['R² = 0.941', 'MAE = 1.24 min', 'RMSE = 1.68 min'],
+          latencyOrNote: 'Feeds dynamic β-annealing volatility factor',
+        },
+        {
+          id: 'qidre-corridor',
+          pipeline: 'BKC → Mumbai Airport T2 Corridor (14.8 km)',
+          method: 'Rush-hour corridor case study — README benchmark',
+          metrics: [
+            '31.8 min (QIDRE QPSO)',
+            '34.2 min (Google Routes API v2)',
+            '37.9 min (Classical A*)',
+          ],
+          latencyOrNote: 'Benchmarks cited from README; frontend view kept illustrative figures',
+        },
+      ],
+      tools: [
+        {
+          number: '01',
+          category: '9,626 Nodes · 21,458 Edges',
+          name: 'BKC (Bandra Kurla Complex)',
+          summary:
+            'Primary commercial dispatch hub with live TomTom corridor weights and arterial connector radar.',
+        },
+        {
+          number: '02',
+          category: '8,489 Nodes · 18,797 Edges',
+          name: 'Andheri West & East',
+          summary:
+            'Dense suburban grid stress-tested against subway flooding and rush-hour right-turn congestion.',
+        },
+        {
+          number: '03',
+          category: '6,252 Nodes · 13,902 Edges',
+          name: 'Lower Parel',
+          summary:
+            'High-density business district incorporating Hindmata / Currey Rd monsoon delay calibration.',
+        },
+        {
+          number: '04',
+          category: '5,938 Nodes · 13,314 Edges',
+          name: 'Borivali',
+          summary:
+            'Northwestern arterial zone calibrated for Western Express Highway choke points.',
+        },
+        {
+          number: '05',
+          category: '5,351 Nodes · 11,915 Edges',
+          name: 'Powai',
+          summary:
+            'Hilly east-west transit zone exercising EV grade acceleration and 55% regenerative braking capture.',
+        },
+        {
+          number: '06',
+          category: '3,625 Nodes · 8,099 Edges',
+          name: 'Churchgate',
+          summary:
+            'South Mumbai heritage grid modeled for narrow last-mile access and tight parking turn penalties.',
+        },
+      ],
+      stackLayers: [
+        {
+          id: 'frontend',
+          label: 'Frontend',
+          technologies: [
+            'React 19.2',
+            'TypeScript 5.8',
+            'Vite 8.1',
+            'TanStack Router / Query / Start',
+            'Tailwind CSS v4',
+            'Radix UI',
+            'lucide-react',
+            'react-hook-form + zod',
+            'sonner / vaul / cmdk',
+          ],
+        },
+        {
+          id: 'geospatial-charts',
+          label: 'Geospatial & Charts',
+          technologies: [
+            'MapLibre GL 6.11.2',
+            'CARTO Dark Matter & Voyager',
+            'OpenStreetMap (.graphml)',
+            'TomTom HD / Traffic API',
+            'Recharts 2.15.4',
+          ],
+        },
+        {
+          id: 'backend-async',
+          label: 'Backend & Async',
+          technologies: [
+            'FastAPI',
+            'Uvicorn',
+            'Pydantic',
+            'SSE Streaming (jobs.py)',
+            'httpx',
+            'aiofiles',
+          ],
+        },
+        {
+          id: 'graph-scientific',
+          label: 'Graph & Scientific',
+          technologies: [
+            'NetworkX',
+            'OSMnx',
+            'NumPy',
+            'SciPy (2D KDTree)',
+            'Contraction Hierarchies Oracle',
+          ],
+        },
+        {
+          id: 'optimization-quantum',
+          label: 'Optimization & Quantum',
+          technologies: [
+            'Custom QPSO + Pareto Archive',
+            'Qiskit + Qiskit Aer',
+            'qiskit-ibm-runtime',
+            'PuLP (Exact ILP MTZ)',
+            'GA / ACO / Clarke-Wright',
+            'Nearest Neighbor / Classical PSO',
+          ],
+        },
+        {
+          id: 'ml-testing',
+          label: 'ML, Ops & Testing',
+          technologies: [
+            'scikit-learn (RandomForest, QSVR)',
+            'Mumbai Ops Modules A–D',
+            'pytest (25/25 in 14.92s)',
+            'ESLint / Oxlint / Prettier',
+          ],
+        },
+      ],
+      engineeringStats: [
+        {
+          id: 'ev-regen',
+          value: '55%',
+          label: 'EV Regenerative Braking Capture',
+          detail: 'Paired with aerodynamic drag, rolling resistance, grade, and 1.8 kW HVAC crawl (<15 km/h)',
+        },
+        {
+          id: 'co2-baseline',
+          value: '0.716 vs 2.68',
+          label: 'Grid vs Diesel Carbon Baseline',
+          detail: 'kg CO₂/kWh (India CEA grid) compared against kg CO₂/L (CMEM diesel LCV)',
+        },
+        {
+          id: 'gini-cap',
+          value: 'G ≤ 0.15',
+          label: 'Fleet Gini Workload Equity Cap',
+          detail: 'Quadratic fitness penalty above 0.15 plus 3.5×(1+congestion) unprotected right-turn strain',
+        },
+        {
+          id: 'mmr-graph',
+          value: '39,281',
+          label: 'Cached Mumbai Road Nodes',
+          detail: '87,485 directed edges across 6 MMR .graphml zones served with zero database overhead',
+        },
+        {
+          id: 'pytest-suite',
+          value: '25 / 25',
+          label: 'Pytest Suite Passing (14.92s)',
+          detail: 'Verified across test_backend.py and test_eco_cognitive_layer.py',
+        },
+      ],
+    },
   },
   {
     id: 'moil',

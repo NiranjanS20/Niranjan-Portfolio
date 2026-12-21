@@ -396,6 +396,11 @@ export function ProjectDeepDive({
     return null
   }
 
+  const h = details.headings
+  const portalGridClass =
+    details.portals.length >= 4
+      ? 'grid grid-cols-1 gap-3 md:grid-cols-2'
+      : 'grid grid-cols-1 gap-3 md:grid-cols-3'
   const portalImage = images[0]
   const pillarsImage = images[1]
   const cockpitImage = images[2]
@@ -442,7 +447,11 @@ export function ProjectDeepDive({
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-              <Sticker shape="round" rotate={-2}>
+              <Sticker
+                shape="round"
+                rotate={-2}
+                className="max-w-full shrink whitespace-normal text-left"
+              >
                 {details.eventBadge}
               </Sticker>
               <Display
@@ -540,7 +549,7 @@ export function ProjectDeepDive({
                   className="text-xs font-semibold tracking-wider uppercase"
                   style={{ color: 'var(--theme-accent)' }}
                 >
-                  Chapter 01 · Context &amp; Role Scope
+                  {h?.chapter1Eyebrow ?? 'Chapter 01 · Context & Role Scope'}
                 </p>
                 <Display
                   as="h3"
@@ -663,10 +672,10 @@ export function ProjectDeepDive({
                   className="text-xs font-semibold tracking-wider uppercase"
                   style={{ color: 'var(--theme-text-primary)' }}
                 >
-                  3 Strict JWT RBAC Portals
+                  {h?.portalsHeading ?? '3 Strict JWT RBAC Portals'}
                 </span>
               </div>
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+              <div className={portalGridClass}>
                 {details.portals.map((portal) => (
                   <div
                     key={portal.id}
@@ -710,14 +719,16 @@ export function ProjectDeepDive({
                 className="text-xs font-semibold tracking-wider uppercase"
                 style={{ color: 'var(--theme-accent)' }}
               >
-                Chapter 02 · Intelligence Goals &amp; Verified AI Engine
+                {h?.chapter2Eyebrow ??
+                  'Chapter 02 · Intelligence Goals & Verified AI Engine'}
               </p>
               <Display
                 as="h3"
                 className="mt-1 text-xl font-bold sm:text-2xl"
                 style={{ color: 'var(--theme-text-primary)' }}
               >
-                From Uncertain Reserves to Predictable Production
+                {h?.chapter2Title ??
+                  'From Uncertain Reserves to Predictable Production'}
               </Display>
             </div>
 
@@ -776,7 +787,8 @@ export function ProjectDeepDive({
                   className="text-xs font-semibold tracking-wider uppercase"
                   style={{ color: 'var(--theme-text-primary)' }}
                 >
-                  Core AI Architecture &amp; Verified Benchmarks
+                  {h?.benchmarksHeading ??
+                    'Core AI Architecture & Verified Benchmarks'}
                 </span>
               </div>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -843,14 +855,16 @@ export function ProjectDeepDive({
                 className="text-xs font-semibold tracking-wider uppercase"
                 style={{ color: 'var(--theme-accent)' }}
               >
-                Chapter 03 · Site Cockpit &amp; Performance Hardening
+                {h?.chapter3Eyebrow ??
+                  'Chapter 03 · Site Cockpit & Performance Hardening'}
               </p>
               <Display
                 as="h3"
                 className="mt-1 text-xl font-bold sm:text-2xl"
                 style={{ color: 'var(--theme-text-primary)' }}
               >
-                Production Reliability, Latency &amp; Verification
+                {h?.chapter3Title ??
+                  'Production Reliability, Latency & Verification'}
               </Display>
             </div>
 
@@ -934,14 +948,16 @@ export function ProjectDeepDive({
                 className="text-xs font-semibold tracking-wider uppercase"
                 style={{ color: 'var(--theme-accent)' }}
               >
-                Chapter 04 · Mine Operations Modules &amp; Full Stack
+                {h?.chapter4Eyebrow ??
+                  'Chapter 04 · Mine Operations Modules & Full Stack'}
               </p>
               <Display
                 as="h3"
                 className="mt-1 text-xl font-bold sm:text-2xl"
                 style={{ color: 'var(--theme-text-primary)' }}
               >
-                Five Intelligence Workspaces Across the Stack
+                {h?.chapter4Title ??
+                  'Five Intelligence Workspaces Across the Stack'}
               </Display>
             </div>
 
