@@ -6,6 +6,8 @@ export interface ThemeTokens {
   textPrimary: string
   textMuted: string
   textShadow: string
+  nameColor: string
+  nameShadow: string
   accent: string
   accentForeground: string
   glassTint: string
@@ -58,6 +60,9 @@ export const themes: Record<ThemeName, ThemeConfig> = {
       textMuted: '#262b45',
       textShadow:
         '0 1px 18px rgba(255, 248, 242, 0.78), 0 0 6px rgba(255, 248, 242, 0.5)',
+      nameColor: '#FFFBF0',
+      nameShadow:
+        '0 2px 18px rgba(15, 23, 42, 0.58), 0 1px 6px rgba(15, 23, 42, 0.45)',
       accent: '#9a3412',
       accentForeground: '#ffffff',
       glassTint: 'rgba(255, 248, 242, 0.78)',
@@ -78,6 +83,9 @@ export const themes: Record<ThemeName, ThemeConfig> = {
       textMuted: '#0f2540',
       textShadow:
         '0 1px 18px rgba(255, 255, 255, 0.8), 0 0 8px rgba(255, 255, 255, 0.55)',
+      nameColor: '#09152B',
+      nameShadow:
+        '0 1px 18px rgba(255, 255, 255, 0.85), 0 0 8px rgba(255, 255, 255, 0.6)',
       accent: '#0369a1',
       accentForeground: '#ffffff',
       glassTint: 'rgba(248, 251, 255, 0.8)',
@@ -97,6 +105,9 @@ export const themes: Record<ThemeName, ThemeConfig> = {
       textPrimary: '#f8fafc',
       textMuted: '#e2d9eb',
       textShadow: '0 2px 16px rgba(10, 6, 20, 0.5)',
+      nameColor: '#E0F2FE',
+      nameShadow:
+        '0 2px 18px rgba(10, 6, 20, 0.72), 0 1px 6px rgba(10, 6, 20, 0.5)',
       accent: '#fdba74',
       accentForeground: '#1a0d05',
       glassTint: 'rgba(22, 14, 34, 0.68)',
@@ -116,6 +127,9 @@ export const themes: Record<ThemeName, ThemeConfig> = {
       textPrimary: '#f8fafc',
       textMuted: '#cbd5e1',
       textShadow: '0 2px 16px rgba(4, 10, 22, 0.55)',
+      nameColor: '#FDE68A',
+      nameShadow:
+        '0 2px 20px rgba(4, 10, 22, 0.85), 0 1px 6px rgba(4, 10, 22, 0.6)',
       accent: '#38bdf8',
       accentForeground: '#062038',
       glassTint: 'rgba(8, 17, 34, 0.62)',

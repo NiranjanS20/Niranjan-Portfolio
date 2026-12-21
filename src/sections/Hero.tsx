@@ -164,11 +164,15 @@ export function Hero() {
           as="h1"
           shadow
           className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
-          style={{ color: 'var(--theme-text-primary)' }}
+          style={{
+            color: 'var(--theme-name-color)',
+            textShadow: 'var(--theme-name-shadow)',
+            fontFamily: 'var(--font-name)',
+          }}
         >
           <span data-hero-name className="inline-block">
-            <Scribble>
-              <Accent>Niranjan</Accent>
+            <Scribble strokeColor="var(--theme-name-color)">
+              <Accent style={{ color: 'inherit' }}>Niranjan</Accent>
             </Scribble>{' '}
             Shanbhag
           </span>

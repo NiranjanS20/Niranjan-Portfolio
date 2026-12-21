@@ -37,6 +37,8 @@ function applyThemeToRoot(themeName: ThemeName): void {
   root.style.setProperty('--theme-text-primary', tokens.textPrimary)
   root.style.setProperty('--theme-text-muted', tokens.textMuted)
   root.style.setProperty('--theme-text-shadow', tokens.textShadow)
+  root.style.setProperty('--theme-name-color', tokens.nameColor)
+  root.style.setProperty('--theme-name-shadow', tokens.nameShadow)
   root.style.setProperty('--theme-accent', tokens.accent)
   root.style.setProperty('--theme-accent-foreground', tokens.accentForeground)
   root.style.setProperty('--theme-glass-tint', tokens.glassTint)

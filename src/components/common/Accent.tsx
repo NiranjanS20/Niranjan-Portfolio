@@ -16,9 +16,9 @@ export function Accent({
 }: AccentProps) {
   return (
     <Component
-      className={cn('font-normal', className)}
+      className={cn('font-semibold', className)}
       style={{
-        fontFamily: 'var(--font-accent)',
+        fontFamily: 'inherit',
         color: 'var(--theme-accent)',
         ...style,
       }}

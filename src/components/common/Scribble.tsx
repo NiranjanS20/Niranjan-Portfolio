@@ -7,9 +7,14 @@ import { cn } from '@/lib/utils'
 interface ScribbleProps {
   children: ReactNode
   className?: string
+  strokeColor?: string
 }
 
-export function Scribble({ children, className }: ScribbleProps) {
+export function Scribble({
+  children,
+  className,
+  strokeColor = 'var(--theme-accent)',
+}: ScribbleProps) {
   const wrapperRef = useRef<HTMLSpanElement>(null)
   const pathRef = useRef<SVGPathElement>(null)
   const prefersReducedMotion = useReducedMotion()
@@ -54,7 +59,7 @@ export function Scribble({ children, className }: ScribbleProps) {
           ref={pathRef}
           d="M2 6 C 35 1, 70 9, 102 4 C 132 0, 168 8, 198 3"
           fill="none"
-          stroke="var(--theme-accent)"
+          stroke={strokeColor}
           strokeWidth={2.5}
           strokeLinecap="round"
         />

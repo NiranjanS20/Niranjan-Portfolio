@@ -218,8 +218,11 @@ export function Navbar({
           onClick={(event) =>
             handleSmoothScroll(event, 'top', prefersReducedMotion)
           }
-          className="hidden shrink-0 text-sm font-semibold tracking-tight transition-opacity hover:opacity-80 min-[400px]:inline-block sm:text-base"
-          style={{ color: 'var(--theme-text-primary)' }}
+          className="hidden shrink-0 text-base font-bold tracking-tight transition-opacity hover:opacity-80 min-[400px]:inline-block sm:text-lg"
+          style={{
+            color: 'var(--theme-text-primary)',
+            fontFamily: 'var(--font-name)',
+          }}
         >
           Niranjan
         </a>

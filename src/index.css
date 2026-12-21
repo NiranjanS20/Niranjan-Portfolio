@@ -2,26 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@font-face {
-  font-family: 'Avigea';
-  src:
-    url('/fonts/avigea.woff2') format('woff2'),
-    url('/fonts/avigea.ttf') format('truetype');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Holiday';
-  src:
-    url('/fonts/holiday.woff2') format('woff2'),
-    url('/fonts/holiday.ttf') format('truetype');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -101,14 +81,17 @@
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
 
-    --font-display: 'Avigea', Georgia, serif;
-    --font-accent: 'Holiday', 'Brush Script MT', cursive;
+    --font-name: 'Athelas', 'Lora', Georgia, serif;
+    --font-display: 'Balboa', 'BalboaPlus', 'Oswald', 'Arial Narrow', sans-serif;
+    --font-accent: var(--font-display);
     --font-note: 'Shadows Into Light', cursive;
     --font-body: 'Manrope', system-ui, sans-serif;
 
     --theme-text-primary: #161829;
     --theme-text-muted: #262b45;
     --theme-text-shadow: 0 1px 18px rgba(255, 248, 242, 0.78), 0 0 6px rgba(255, 248, 242, 0.5);
+    --theme-name-color: #FFFBF0;
+    --theme-name-shadow: 0 2px 18px rgba(15, 23, 42, 0.58), 0 1px 6px rgba(15, 23, 42, 0.45);
     --theme-accent: #9a3412;
     --theme-accent-foreground: #ffffff;
     --theme-glass-tint: rgba(255, 248, 242, 0.78);
