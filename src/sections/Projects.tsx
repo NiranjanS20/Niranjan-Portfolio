@@ -75,6 +75,7 @@ function ProjectFlipCard({
   const stickyTimerRef = useRef<number | null>(null)
 
   const hasDeepDive = Boolean(project.details)
+  const previewImage = project.details?.images?.[0]
   const hoverCueId: BearLineId = PROJECT_CUE_MAP[project.id] ?? 'project-general'
   const effectiveFlipped = manualFlip !== null ? manualFlip : isHovered
   const tiltDeg = PROJECT_TILTS[index % PROJECT_TILTS.length]
@@ -216,6 +217,73 @@ function ProjectFlipCard({
           )}
         >
           <div>
+            <div
+              className="mb-4 overflow-hidden rounded-xl border"
+              style={{
+                borderColor: 'var(--theme-glass-border)',
+                backgroundColor: 'rgba(15, 23, 42, 0.2)',
+              }}
+            >
+              <div
+                className="flex items-center justify-between gap-2 border-b px-3 py-1.5"
+                style={{ borderColor: 'var(--theme-glass-border)' }}
+              >
+                <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+                  <span className="size-2 rounded-full bg-[#ff5f56]" />
+                  <span className="size-2 rounded-full bg-[#ffbd2e]" />
+                  <span className="size-2 rounded-full bg-[#27c93f]" />
+                </div>
+                <span
+                  className="truncate text-[10px] font-semibold tracking-wider uppercase"
+                  style={{ color: 'var(--theme-text-muted)' }}
+                >
+                  {previewImage ? previewImage.eyebrow : 'Workflow Preview'}
+                </span>
+              </div>
+
+              {previewImage ? (
+                <div className="aspect-[21/10] w-full overflow-hidden bg-slate-950/20">
+                  <img
+                    src={previewImage.src}
+                    alt={previewImage.alt}
+                    width={previewImage.width}
+                    height={previewImage.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              ) : (
+                <div
+                  className="flex aspect-[21/10] w-full flex-col justify-between p-3.5 sm:p-4"
+                  style={{
+                    background:
+                      'linear-gradient(135deg, color-mix(in srgb, var(--theme-accent) 22%, rgba(15, 23, 42, 0.9)), rgba(15, 23, 42, 0.94))',
+                  }}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold tracking-wide text-white/95">
+                      {project.name}
+                    </span>
+                    <span className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-medium text-white/85">
+                      LLM + ML Pipeline
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5 text-center text-[10px] font-medium text-white/90 sm:gap-2">
+                    <div className="rounded-lg border border-white/15 bg-white/10 px-1.5 py-2">
+                      Resume Parse
+                    </div>
+                    <div className="rounded-lg border border-white/15 bg-white/10 px-1.5 py-2">
+                      Skill Gap
+                    </div>
+                    <div className="rounded-lg border border-white/15 bg-white/10 px-1.5 py-2">
+                      Career Path
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
             <div className="flex items-start justify-between gap-2">
               <Display
                 as="h3"
